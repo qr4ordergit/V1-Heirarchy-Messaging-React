@@ -159,7 +159,7 @@ const GroupList = () => {
   return !loading ? (
     filteredGroups.length > 0 ? (
       <>
-        <Stack gap={4} pb={50}>
+        <Stack gap={"sm"} pb={50}>
           {filteredGroups.map((groups) => (
             <GroupsItem
               key={groups._id}

@@ -1,7 +1,7 @@
 .main-layout {
   background: var(--app-surface-light);
   border: 1px solid var(--app-border-light);
-  border-radius: 10px;
+  border-radius: 15px;
   padding: 6px;
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr);
@@ -13,14 +13,14 @@
   background-color: var(--app-surface-glass);
   border: 1px solid var(--app-border-light);
   padding: 10px;
-  border-radius: 10px;
+  border-radius: 15px;
 }
 
 .top-bar {
   background-color: var(--app-surface-glass);
   border: 1px solid var(--app-border-light);
-  padding: 5px 20px 5px 5px;
-  border-radius: 10px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 15px;
   display: flex;
   justify-content: space-between;
 }
@@ -31,12 +31,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px;
+  padding: 10px;
 }
 
 .user-details .user-icon {
   background: var(--app-surface-light);
-  border-radius: 10px;
+  border-radius: 15px;
   padding: 5px;
   color: white;
 }
@@ -44,7 +44,7 @@
 .side-bar {
   background-color: var(--app-surface-glass);
   border: 1px solid var(--app-border-light);
-  border-radius: 10px;
+  border-radius: 15px;
 }
 
 .context {
@@ -68,7 +68,7 @@
 .bottom-bar {
   background-color: var(--app-surface-glass);
   border-color: var(--app-border-light);
-  border-radius: 10px;
+  border-radius: 15px;
   padding: 10px;
   display: none;
 }

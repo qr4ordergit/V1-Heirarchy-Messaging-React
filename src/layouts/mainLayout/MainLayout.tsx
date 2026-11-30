@@ -54,7 +54,7 @@ export default function MainLayout() {
         <Box className="top-bar">
           {mobile && <img src={logo} alt="logo" />}
           <Box className="user-details">
-            <Avatar radius="md" color={"white"} bg={"var(--app-surface-light)"}>
+            <Avatar radius="md"  size={"sm"} color={"white"} bg={"var(--app-surface-light)"}>
               <IconUser />
             </Avatar>
             <Text size="sm" c="white">

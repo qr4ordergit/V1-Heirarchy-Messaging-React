@@ -263,7 +263,7 @@ const DmList = ({ viewportRef }: DmListProps) => {
   return !loading ? (
     filteredDMs.length > 0 ? (
       <>
-        <Stack gap={4} pb={50}>
+        <Stack gap={"sm"} pb={50}>
           {filteredDMs.map((conversation) => (
             <ConversationItem
               key={conversation._id}

@@ -33,8 +33,8 @@ export default function ConversationPanel() {
 
   return (
     <Paper
-      radius="md"
-      bg="var(--app-surface-glass"
+      radius="lg"
+      bg="var(--app-surface-glass)"
       p={10}
       style={{
         height: "100%",
@@ -83,7 +83,7 @@ export default function ConversationPanel() {
             position: "relative",
           }}
         >
-          <ScrollArea h="100%" offsetScrollbars scrollbarSize={3} viewportRef={viewportRef}>
+          <ScrollArea h="100%" offsetScrollbars scrollbarSize={0} viewportRef={viewportRef}>
             {type === "dm" ? <DmList viewportRef={viewportRef}/> : <GroupList />}
           </ScrollArea>
         </Box>
