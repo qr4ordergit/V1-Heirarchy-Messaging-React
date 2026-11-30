@@ -25,6 +25,7 @@ export interface MESSAGE {
     users?: string[],
     password?: string,
     double_encryption?: boolean,
+    seen_by?: string[]
 
     [key: string]: unknown;
 }
