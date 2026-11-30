@@ -1,7 +1,7 @@
 .stage {
   box-sizing: border-box;
-  min-height: 100dvh;
-  padding: 20px;
+  height: 100dvh;
+  padding: 10px;
   background: var(
     --app-background,
     radial-gradient(
@@ -26,51 +26,12 @@
 }
 
 .shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  height: calc(100dvh - 40px);
-  min-height: 560px;
+  height: 100%;
+  min-height: 0;
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
-  grid-template-rows: 64px minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px;
-  border-radius: 32px;
-  background: var(--app-surface-frame, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--app-border-light, rgba(255, 255, 255, 0.28));
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   color: var(--app-text-primary, #fff);
-}
-
-.logo,
-.topbar {
-  border-radius: 22px;
-  background: var(--app-surface-glass, rgba(74, 74, 74, 0.5));
-  border: 1px solid var(--app-border-light, rgba(255, 255, 255, 0.28));
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-.logo {
-  grid-area: 1 / 1;
-  display: grid;
-  place-items: center;
-}
-.logo img {
-  width: 32px;
-  height: 32px;
-  border-radius: 22%;
-}
-
-.topbar {
-  grid-area: 1 / 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 12px 0 8px;
 }
 
 .content {

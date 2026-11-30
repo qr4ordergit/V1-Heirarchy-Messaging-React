@@ -1323,7 +1323,7 @@ export default function Accounts() {
             colorIndex={
               isSelf ? 0 : (safeCurrentPage - 1) * ACCOUNTS_PAGE_SIZE + i + 1
             }
-            size={isMobile ? 64 : 88}
+            size={isMobile ? 64 : 72}
             src={account.profile_picture}
             onClick={openChat}
           />
@@ -1344,7 +1344,7 @@ export default function Accounts() {
               onClick={() => openProfileModal(account)}
               className={classes.rowEdit}
             >
-              <IconPencil size={16} />
+              <IconPencil size={14} />
             </ActionIcon>
             {account.is_premium && (
               <IconCrown
@@ -1385,9 +1385,9 @@ export default function Accounts() {
                   onClick={() => togglePasskeyVisibility(account)}
                 >
                   {isPasskeyVisible ? (
-                    <IconEyeOff size={14} />
+                    <IconEyeOff size={12} />
                   ) : (
-                    <IconEye size={14} />
+                    <IconEye size={12} />
                   )}
                 </ActionIcon>
               </span>
@@ -1437,9 +1437,9 @@ export default function Accounts() {
                   onClick={() => openLockModal(account)}
                 >
                   {account.isLocked ? (
-                    <IconLock size={20} />
+                    <IconLock size={isMobile ? 18 : 16} />
                   ) : (
-                    <IconLockOpen size={20} />
+                    <IconLockOpen size={isMobile ? 18 : 16} />
                   )}
                 </button>
               </Tooltip>
@@ -1458,9 +1458,9 @@ export default function Accounts() {
                   onClick={() => handleCopyUsername(account)}
                 >
                   {copiedUserId === account.user_id ? (
-                    <IconCheck size={20} />
+                    <IconCheck size={isMobile ? 18 : 16} />
                   ) : (
-                    <IconCopy size={20} />
+                    <IconCopy size={isMobile ? 18 : 16} />
                   )}
                 </button>
               </Tooltip>
@@ -1477,9 +1477,9 @@ export default function Accounts() {
                 )}
               >
                 {isMobile ? (
-                  <IconDotsVertical size={20} />
+                  <IconDotsVertical size={isMobile ? 18 : 16} />
                 ) : (
-                  <IconSettings size={20} />
+                  <IconSettings size={isMobile ? 18 : 16} />
                 )}
               </button>
             </Menu.Target>
@@ -1591,7 +1591,7 @@ export default function Accounts() {
                 {!isHubAccountLoggedIn && userDetails?.profile_picture ? (
                   <img src={userDetails.profile_picture} alt="" />
                 ) : (
-                  <IconUser size={22} />
+                  <IconUser size={18} />
                 )}
               </span>
               <span className={classes.userPillName}>{menuIdentifier}</span>
@@ -1610,7 +1610,7 @@ export default function Accounts() {
                   >
                     <ActionIcon
                       variant="default"
-                      size={isMobile ? "lg" : 36}
+                      size={isMobile ? "lg" : 28}
                       radius="md"
                       aria-label={translation(
                         "home-page.txtSelectLanguage",
@@ -1618,7 +1618,7 @@ export default function Accounts() {
                       )}
                       className="border-gray-200 shadow-xs hover:bg-gray-100 transition-colors"
                     >
-                      <IconLanguage size={24} />
+                      <IconLanguage size={18} />
                     </ActionIcon>
                   </Tooltip>
                 </Menu.Target>
@@ -1670,7 +1670,7 @@ export default function Accounts() {
                 <Menu.Target>
                   <ActionIcon
                     variant="default"
-                    size={isMobile ? "lg" : 36}
+                    size={isMobile ? "lg" : 28}
                     radius="md"
                     className={classes.topIcon}
                     aria-label={translation(
@@ -1678,7 +1678,7 @@ export default function Accounts() {
                       "Account menu",
                     )}
                   >
-                    <IconUser size={24} fill="currentColor" />
+                    <IconUser size={18} fill="currentColor" />
                   </ActionIcon>
                 </Menu.Target>
 
@@ -2046,7 +2046,7 @@ export default function Accounts() {
                               "Search",
                             )}
                           >
-                            <IconSearch size={18} />
+                            <IconSearch size={14} />
                           </UnstyledButton>
                         }
                         rightSectionWidth={searchQuery ? 40 : 0}
@@ -2113,7 +2113,7 @@ export default function Accounts() {
 
                     {isHubAccountLoggedIn && (
                       <Switch
-                        size="sm"
+                        size="xs"
                         ml="auto"
                         labelPosition="left"
                         label={translation(

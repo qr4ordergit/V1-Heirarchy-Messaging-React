@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useMediaQuery } from "@mantine/hooks";
 import logo from "../../assets/logo.png";
+import "../../layouts/mainLayout/main.layout.css";
 import classes from "./AccountsShell.module.css";
 
 type Props = {
@@ -27,11 +28,11 @@ export default function AccountsShell({ title, topbar, children }: Props) {
 
   return (
     <div className={`app-background ${classes.stage}`}>
-      <div className={classes.shell}>
-        <div className={classes.logo}>
+      <div className={`main-layout ${classes.shell}`}>
+        <div className="logo">
           <img src={logo} alt="Ukrchat logo" />
         </div>
-        <div className={classes.topbar}>{topbar}</div>
+        <div className="top-bar">{topbar}</div>
         <main className={classes.content}>{children}</main>
       </div>
     </div>

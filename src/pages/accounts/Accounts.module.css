@@ -788,3 +788,118 @@
 .switchThumb[data-checked] {
   background: #fff;
 }
+
+@media (min-width: 641px) {
+  .userPill {
+    gap: 10px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-weight: 400;
+    align-self: stretch;
+  }
+  .userPillAvatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--app-surface-light);
+    color: #fff;
+  }
+  .userPillName {
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+  }
+  .topIcon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px !important;
+  }
+
+  .controlPanel {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .titleCard {
+    border-radius: 12px;
+    padding: 10px 16px;
+  }
+  .titleCard :global(.mantine-Title-root) {
+    font-size: 18px;
+  }
+  .titleCard :global(.mantine-Text-root) {
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 0;
+  }
+  .addBtn {
+    border-radius: 12px !important;
+    padding: 0 20px !important;
+    min-height: 40px;
+  }
+  .addBtnText {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .searchWrapper {
+    border-radius: 12px;
+  }
+  .searchIconSq {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .searchWrapper .searchInput {
+    height: 32px;
+    font-size: 14px;
+    padding-left: 44px !important;
+  }
+  .searchWrapper :global(.mantine-TextInput-section) {
+    width: 32px;
+  }
+
+  .listPanel {
+    border-radius: 16px;
+  }
+  .row {
+    border-radius: 12px;
+    gap: 12px;
+  }
+  .rowAvatar {
+    width: 72px;
+    min-height: 72px;
+    border-radius: 8px;
+  }
+  .rowInfo {
+    min-height: 72px;
+  }
+  .rowNameText {
+    font-size: 14px;
+  }
+  .rowId {
+    font-size: 12px;
+  }
+  .rowDesc {
+    font-size: 12px;
+  }
+  .rowFoot {
+    margin-top: 4px;
+  }
+  .tag,
+  .passkey {
+    font-size: 11px;
+    padding: 2px 10px;
+  }
+  .iconBtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .crud {
+    font-size: 9px;
+    line-height: 8px;
+  }
+  .rowActions {
+    gap: 6px;
+  }
+}
