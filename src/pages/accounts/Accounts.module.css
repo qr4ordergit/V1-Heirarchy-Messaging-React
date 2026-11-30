@@ -257,7 +257,7 @@
   --line: var(--app-border-light, rgba(255, 255, 255, 0.28));
   --sub: var(--app-text-secondary, #e3e5ee);
   color: #fff;
-  min-height: 100vh;
+  min-height: 0;
   font-size: 15px;
 }
 .wrapper :global(.mantine-Text-root) {
@@ -325,6 +325,7 @@
   background: var(--app-surface-panel, rgba(74, 74, 74, 0.45));
   border-radius: 20px;
   padding: 10px;
+  box-sizing: border-box;
 }
 .row {
   display: flex;
@@ -334,6 +335,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 10px;
+  box-sizing: border-box;
   transition: background 0.15s;
 }
 .row:hover {
@@ -341,18 +343,30 @@
 }
 .rowAvatar {
   flex: none;
-  width: 68px;
-  height: 68px;
+  align-self: stretch;
+  width: 88px;
+  min-height: 88px;
   border-radius: 14px;
   background: var(--surface-darker);
-  display: grid;
-  place-items: center;
+  display: block;
   overflow: hidden;
   cursor: pointer;
+}
+.rowAvatar > div {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+.rowAvatar > div img {
+  border-radius: 0 !important;
 }
 .rowInfo {
   flex: 1;
   min-width: 0;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .rowName {
   display: flex;
@@ -384,7 +398,7 @@
   white-space: nowrap;
 }
 .rowFoot {
-  margin-top: 6px;
+  margin-top: 4px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -543,7 +557,7 @@
 .searchWrapper {
   background: var(--app-surface-light, rgba(190, 190, 190, 0.28));
   border-radius: 18px;
-  padding: 6px;
+  padding: 10px;
   margin: 0;
 }
 .searchWrapper .searchInput {
@@ -594,7 +608,7 @@
 }
 
 .searchWrapper .searchInput {
-  padding-left: 58px !important;
+  padding-left: 52px !important;
   padding-right: 14px;
   font-weight: 500;
 }
@@ -603,7 +617,8 @@
   color: #eef0f8 !important;
 }
 .searchWrapper :global(.mantine-TextInput-section) {
-  width: 52px;
+  width: 40px;
+  justify-content: flex-start;
 }
 .searchWrapper :global(.mantine-TextInput-section[data-position="right"]) {
   width: auto;
@@ -670,6 +685,9 @@
     max-width: 140px;
     font-size: 14px;
   }
+  .searchWrapper {
+    padding: 5px;
+  }
   .searchWrapper .searchInput {
     padding-left: 46px !important;
   }
@@ -719,8 +737,11 @@
     gap: 10px;
   }
   .rowAvatar {
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    min-height: 64px;
+  }
+  .rowInfo {
+    min-height: 64px;
   }
   .rowNameText {
     font-size: 16px;
@@ -732,6 +753,9 @@
     color: #9cc2ff;
     font-size: 13px;
   }
+  .searchWrapper {
+    padding: 5px;
+  }
   .searchWrapper .searchInput {
     padding-left: 46px !important;
   }
@@ -742,4 +766,25 @@
 
 .wrapper {
   --mantine-color-dimmed: var(--app-text-secondary, #e3e5ee);
+}
+
+.metaRow {
+  padding: 0 10px 0 13px;
+}
+.switchTrack {
+  background: var(--surface-darker);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.switchTrack[data-checked] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.switchThumb {
+  background: #d6d8ea;
+  border-color: transparent;
+}
+.switchTrack[data-checked] .switchThumb,
+.switchThumb[data-checked] {
+  background: #fff;
 }

@@ -1323,7 +1323,7 @@ export default function Accounts() {
             colorIndex={
               isSelf ? 0 : (safeCurrentPage - 1) * ACCOUNTS_PAGE_SIZE + i + 1
             }
-            size={isMobile ? 64 : 68}
+            size={isMobile ? 64 : 88}
             src={account.profile_picture}
             onClick={openChat}
           />
@@ -2084,7 +2084,12 @@ export default function Accounts() {
                 </div>
 
                 {accounts.length > 1 && (
-                  <Group justify="space-between" align="center" wrap="wrap">
+                  <Group
+                    justify="space-between"
+                    align="center"
+                    wrap="wrap"
+                    className={classes.metaRow}
+                  >
                     <Text size="xs" c="dimmed">
                       {totalManagedAccounts > 0 && (
                         <>
@@ -2110,7 +2115,6 @@ export default function Accounts() {
                       <Switch
                         size="sm"
                         ml="auto"
-                        mr={27}
                         labelPosition="left"
                         label={translation(
                           "accounts_page.labelToggleBotAccounts",
@@ -2121,6 +2125,10 @@ export default function Accounts() {
                           const checked = e.currentTarget.checked;
                           setAccountTypeFilter(checked ? "bot" : "user");
                           setCurrentPage(1);
+                        }}
+                        classNames={{
+                          track: classes.switchTrack,
+                          thumb: classes.switchThumb,
                         }}
                         styles={{
                           label: {
