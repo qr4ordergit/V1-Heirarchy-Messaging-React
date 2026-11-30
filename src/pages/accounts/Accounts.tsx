@@ -1323,7 +1323,7 @@ export default function Accounts() {
             colorIndex={
               isSelf ? 0 : (safeCurrentPage - 1) * ACCOUNTS_PAGE_SIZE + i + 1
             }
-            size={isMobile ? 64 : 72}
+            size={isMobile ? 64 : 76}
             src={account.profile_picture}
             onClick={openChat}
           />
