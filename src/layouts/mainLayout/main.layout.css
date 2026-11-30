@@ -2,7 +2,7 @@
   background: var(--app-surface-light);
   border: 1px solid var(--app-border-light);
   border-radius: 15px;
-  padding: 6px;
+  padding: 10px;
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr);
   grid-template-rows: 60px minmax(0, 1fr);
