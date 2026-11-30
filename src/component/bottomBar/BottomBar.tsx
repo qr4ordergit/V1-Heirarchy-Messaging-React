@@ -8,7 +8,7 @@ export default function BottomBar() {
       justify="space-around"
     >
       {navigationItems.map(({ icon: Icon, to }) => (
-        <NavLink to={to}>
+        <NavLink to={to} key={to}>
               {({ isActive }) =><Box  style={{backgroundColor : isActive ? 'var(--app-surface-light)' : "transparent", borderRadius : '10px', padding : "10px"}}><Icon color={"white"} /></Box> }
             </NavLink>
       ))}
