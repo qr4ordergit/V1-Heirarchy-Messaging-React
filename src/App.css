@@ -78,3 +78,19 @@ body {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+.custom-modal{
+  color: white;
+}
+
+.custom-modal .mantine-Paper-root{
+  background-color: black;
+}
+.custom-modal .mantine-Modal-header{
+  background-color: black;
+}
+
+.custom-modal .mantine-CloseButton-root{
+  color: white;
+  background-color: black;
+}

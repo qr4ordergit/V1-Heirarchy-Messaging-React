@@ -2773,10 +2773,11 @@ export default function Accounts() {
       </Modal>
 
       <Modal
+        className="custom-modal"
         opened={accessAndPermissions.open}
         onClose={onCloseAccessAndPermissions}
         title={
-          <Text>
+          <Text c={"white"}>
             {" "}
             {translation(
               "manage_access_permissions_modal.heading",
@@ -2787,13 +2788,13 @@ export default function Accounts() {
                 <span style={{ color: "var(--mantine-color-blue-4)" }}>
                   <b>{accessAndPermissions.display_name}</b>
                 </span>
-                <span style={{ color: "gray", fontSize: "12px" }}>
+                <span style={{ color: "white", fontSize: "12px" }}>
                   {" "}
                   | {accessAndPermissions.label}
                 </span>
               </>
             ) : (
-              <span style={{ color: "var(--mantine-color-blue-4)" }}>
+              <span style={{ color: "white" }}>
                 <b>{accessAndPermissions.label}</b>
               </span>
             )}
@@ -2806,7 +2807,7 @@ export default function Accounts() {
           {perTabs.map((tab) => (
             <Button
               key={tab.id}
-              size="compact-xs"
+              size="xs"
               radius="xl"
               variant={perType === tab.id ? "filled" : "outline"}
               loading={tab.id === "uap" && loadingAP}
@@ -2823,6 +2824,8 @@ export default function Accounts() {
                   loadAccessAndPermissions();
                 }
               }}
+              color={"var(--app-surface-light)"}
+              c={"white"}
             >
               {tab.label}
             </Button>
@@ -2830,18 +2833,18 @@ export default function Accounts() {
         </Group>
         {perType === "up" ? (
           loadingP ? (
-            <Flex justify="center" align="center" h="calc(100dvh - 120px)">
+            <Flex justify="center" align="center" h="calc(100dvh - 122px)">
               <Loader size="xs" />
             </Flex>
           ) : (
-            <Flex direction="column" h="calc(100dvh - 120px)" gap="md">
+            <Flex direction="column" h="calc(100dvh - 122px)" gap="md">
               <ScrollArea
                 h="100%"
                 type="auto"
                 scrollbarSize={0}
                 pl={{ base: 0, xs: "lg" }}
               >
-                <Stack p="xs" bg="white" gap={"lg"}>
+                <Stack p="xs" gap={"lg"}>
                   <Checkbox
                     size="xs"
                     label={translation(
@@ -2871,7 +2874,7 @@ export default function Accounts() {
                       : BOT_USER_PERMISSIONS,
                   ).map(([groupKey, permissions]) => (
                     <Stack key={groupKey} gap="xs">
-                      <Text size="xs" fw={"bolder"} c={"gray"}>
+                      <Text size="xs" fw={"bolder"} c={"white"}>
                         {translation(
                           `permission_group_labels.${groupKey}`,
                           COMMON_PERMISSION_GROUP_LABELS[groupKey] ?? groupKey,
@@ -2927,6 +2930,7 @@ export default function Accounts() {
                   onClick={handleSave}
                   loading={loadingSave}
                   disabled={!hasAnyPermission(changes.permissions)}
+                  color="var(--app-surface-glass)"
                 >
                   {translation(
                     "manage_access_permissions_modal.btn_save_changes",
