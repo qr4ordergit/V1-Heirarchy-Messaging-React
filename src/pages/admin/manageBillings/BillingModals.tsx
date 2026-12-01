@@ -76,7 +76,7 @@ interface UserOverviewModalProps {
   onOverviewPeriodChange: (newPeriod: string | null) => void;
   userEstimateData: UserBillingOverviewDetails["estimate"] | null;
   userInvoiceGenerated: boolean;
-  invoiceStatus:string | null
+  invoiceStatus: string | null;
 }
 
 export function UserOverviewModal({
@@ -89,7 +89,7 @@ export function UserOverviewModal({
   onOverviewPeriodChange,
   userEstimateData,
   userInvoiceGenerated,
-  invoiceStatus
+  invoiceStatus,
 }: UserOverviewModalProps) {
   const { translation, currentLang } = useTranslation();
 
@@ -260,23 +260,16 @@ export function UserOverviewModal({
               </Badge>
             )}
 
-            {
-              invoiceStatus !== null && (
-                invoiceStatus === 'pending' ?
+            {invoiceStatus !== null &&
+              (invoiceStatus === "pending" ? (
                 <Badge size="xs" color="red" variant="light">
-                                {translation(
-                                  "account_billing.txtUnpaid",
-                                  "Unpaid",
-                                )}
-                              </Badge> :
-                              <Badge size="xs" color="blue" variant="light">
-                                {translation(
-                                  "account_billing.txtpaid",
-                                  "Paid",
-                                )}
-                              </Badge> 
-              )
-            }
+                  {translation("account_billing.txtUnpaid", "Unpaid")}
+                </Badge>
+              ) : (
+                <Badge size="xs" color="blue" variant="light">
+                  {translation("account_billing.txtpaid", "Paid")}
+                </Badge>
+              ))}
           </Group>
         </Card>
 
@@ -386,6 +379,7 @@ export function UserOverviewModal({
                   </Table.Td>
                 </Table.Tr>
               )}
+              {/* test */}
 
               {latestBot && (
                 <Table.Tr>
@@ -714,12 +708,9 @@ export function RatesModal({
               )}
               labelPosition="left"
             />
-            <SimpleGrid cols={3} spacing="xs" style={{alignItems : 'end'}}>
+            <SimpleGrid cols={3} spacing="xs" style={{ alignItems: "end" }}>
               <NumberInput
-                label={translation(
-                  "admin_billing.labelServiceUnits",
-                  "Units",
-                )}
+                label={translation("admin_billing.labelServiceUnits", "Units")}
                 description={translation(
                   "admin_billing.descriptionServiceUnits",
                   "Unit Size",
@@ -819,7 +810,10 @@ export function RatesModal({
                   },
                   {
                     value: "millisecond",
-                    label: translation("admin_billing.unitMillisecond", "Millisecond"),
+                    label: translation(
+                      "admin_billing.unitMillisecond",
+                      "Millisecond",
+                    ),
                   },
                 ]}
                 value={extraRates.compute_duration.unit || "minute"}
