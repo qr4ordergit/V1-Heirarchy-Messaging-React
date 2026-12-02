@@ -88,15 +88,15 @@ export default function PrefixCombobox({
         />
       </Combobox.Target>
 
-      <Combobox.Dropdown>
+      <Combobox.Dropdown className="account-dropdown">
         <Combobox.Options>
           {filtered.map((item) => (
-            <Combobox.Option value={item} key={item}>
+            <Combobox.Option value={item} key={item} className="account-option">
               {item}
             </Combobox.Option>
           ))}
           {canCreate && (
-            <Combobox.Option value={CREATE_PREFIX}>
+            <Combobox.Option value={CREATE_PREFIX} className="account-option">
               {translation("create_account_modal.txtCreatePrefix", "+ Create")}{" "}
               &quot;
               {sanitizePrefix(search)}&quot;

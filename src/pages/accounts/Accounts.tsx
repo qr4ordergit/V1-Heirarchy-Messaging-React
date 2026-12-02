@@ -85,6 +85,7 @@ import Avatar from "../../component/avatar/Avatar";
 import { encryptPasskey, decryptPasskey } from "../../utils/passkeyCipher";
 import { initials } from "../../config/avatarColors";
 import classes from "./Accounts.module.css";
+
 import { ClearStore } from "../../store/clear.store";
 import DevicesModal from "../../component/modal/DevicesModal";
 import AccessAndPermission from "../../component/accessAndPermission/AccessAndPermission";
@@ -1483,7 +1484,7 @@ export default function Accounts() {
                 )}
               </button>
             </Menu.Target>
-            <Menu.Dropdown>
+            <Menu.Dropdown className="account-menu">
               {isMobile && (
                 <>
                   <Menu.Item
@@ -1573,6 +1574,7 @@ export default function Accounts() {
         }}
       />
       <DevicesModal
+        className="custom-modal account-modal"
         opened={devicesOpen}
         onClose={() => setDevicesOpen(false)}
       />
@@ -1623,7 +1625,7 @@ export default function Accounts() {
                   </Tooltip>
                 </Menu.Target>
 
-                <Menu.Dropdown>
+                <Menu.Dropdown className="account-menu">
                   <Menu.Label>
                     {translation(
                       "home-page.txtSelectLanguage",
@@ -1682,7 +1684,11 @@ export default function Accounts() {
                   </ActionIcon>
                 </Menu.Target>
 
-                <Menu.Dropdown p={0} style={{ overflow: "hidden" }}>
+                <Menu.Dropdown
+                  className="account-menu"
+                  p={0}
+                  style={{ overflow: "hidden" }}
+                >
                   <Stack
                     gap={4}
                     align="center"
@@ -2202,6 +2208,7 @@ export default function Accounts() {
       />
 
       <Modal
+        className="custom-modal account-modal"
         opened={deleteTarget !== null}
         onClose={closeManageAccountModal}
         title={
@@ -2433,6 +2440,7 @@ export default function Accounts() {
       </Modal>
 
       <Modal
+        className="custom-modal account-modal"
         opened={passwordTarget !== null}
         onClose={closePasswordModal}
         title={translation(
@@ -2521,6 +2529,7 @@ export default function Accounts() {
       </Modal>
 
       <Modal
+        className="custom-modal account-modal"
         opened={profileTarget !== null}
         onClose={closeProfileModal}
         title={translation(
@@ -2673,6 +2682,7 @@ export default function Accounts() {
       </Modal>
 
       <Modal
+        className="custom-modal account-modal"
         opened={lockTarget !== null}
         onClose={closeLockModal}
         title={translation("accounts_page.titlePasskeyLock", "Passkey & Lock")}

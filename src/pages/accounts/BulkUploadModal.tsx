@@ -20,6 +20,7 @@ export default function BulkUploadModal({
 
   return (
     <Modal
+      className="custom-modal account-modal"
       opened={opened}
       onClose={onClose}
       title={translation("bulk_upload.titleModal", "Bulk Upload Accounts")}

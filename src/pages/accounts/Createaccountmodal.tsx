@@ -546,11 +546,12 @@ export default function CreateAccountModal({
 
   return (
     <Modal
+      className="custom-modal account-modal"
       opened={opened}
       onClose={handleClose}
       title={
         <Group justify="space-between" wrap="nowrap" style={{ width: "100%" }}>
-          <Text fw={700} size="lg">
+          <Text size="md" c="white">
             {accountStep === "verify"
               ? translation(
                   "create_account_modal.titleVerifyPhoneNumber",
@@ -706,10 +707,10 @@ export default function CreateAccountModal({
               radius="md"
               styles={{
                 root: {
-                  backgroundColor: "#fff",
-                  border: "1px solid var(--mantine-color-gray-3)",
+                  backgroundColor: "transparent",
+                  border: "1px solid var(--app-surface-light)",
                 },
-                indicator: { backgroundColor: "var(--mantine-color-blue-6)" },
+                indicator: { backgroundColor: "var(--app-surface-light)" },
                 label: { fontWeight: 600 },
               }}
               value={form.identifierType}
@@ -780,10 +781,10 @@ export default function CreateAccountModal({
                       border:
                         form.usernameType === opt.value
                           ? "1.5px solid var(--mantine-color-blue-6)"
-                          : "1.5px solid var(--mantine-color-gray-3)",
+                          : "1.5px solid var(--app-surface-light)",
                       background:
                         form.usernameType === opt.value
-                          ? "var(--mantine-color-blue-0)"
+                          ? "var(--app-surface-light)"
                           : undefined,
                     }}
                   >
@@ -1003,7 +1004,11 @@ export default function CreateAccountModal({
             <Group gap={8} wrap="nowrap" align="flex-start">
               <Select
                 label={translation("create_account_modal.labelCode", "Code")}
-                classNames={{ label: classes.fieldLabel }}
+                classNames={{
+                  label: classes.fieldLabel,
+                  dropdown: "account-dropdown",
+                  option: "account-option",
+                }}
                 data={COUNTRY_CODES}
                 value={form.countryCode}
                 onChange={(value) => setField("countryCode")(value ?? "+91")}
@@ -1110,10 +1115,8 @@ export default function CreateAccountModal({
               borderRadius: "var(--mantine-radius-md)",
               border: form.isBot
                 ? "1.5px solid var(--mantine-color-blue-6)"
-                : "1.5px solid var(--mantine-color-gray-3)",
-              background: form.isBot
-                ? "var(--mantine-color-blue-0)"
-                : undefined,
+                : "1.5px solid var(--app-surface-light)",
+              background: form.isBot ? "var(--app-surface-light)" : undefined,
             }}
           >
             <Group

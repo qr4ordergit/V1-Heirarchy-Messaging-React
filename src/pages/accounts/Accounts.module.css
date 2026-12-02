@@ -926,3 +926,206 @@
     aspect-ratio: 1 / 1;
   }
 }
+
+:global .account-modal {
+  --mantine-color-text: #fff;
+  --mantine-color-dimmed: rgba(255, 255, 255, 0.65);
+  --mantine-color-body: #000;
+  color: #fff;
+}
+
+:global .account-modal .mantine-Modal-content,
+:global .account-modal .mantine-Modal-header {
+  background-color: #000;
+}
+
+:global .account-modal .mantine-Modal-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+}
+
+:global .account-modal .mantine-InputWrapper-label,
+:global .account-modal .mantine-Input-label {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:global .account-modal .mantine-InputWrapper-description {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+}
+
+:global .account-modal .mantine-InputWrapper-error {
+  font-size: 11px;
+}
+
+:global .account-modal .mantine-Input-input,
+:global .account-modal .mantine-InputBase-input,
+:global .account-modal .mantine-TextInput-input,
+:global .account-modal .mantine-Textarea-input,
+:global .account-modal .mantine-Select-input,
+:global .account-modal .mantine-PasswordInput-input {
+  background-color: var(--app-surface-light);
+  border: 1px solid transparent;
+  color: #fff;
+}
+
+:global .account-modal .mantine-PasswordInput-innerInput {
+  background-color: transparent;
+  color: #fff;
+}
+
+:global .account-modal .mantine-Input-input::placeholder,
+:global .account-modal .mantine-Textarea-input::placeholder,
+:global .account-modal .mantine-PasswordInput-innerInput::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+:global .account-modal .mantine-Input-input:focus,
+:global .account-modal .mantine-Input-input:focus-within,
+:global .account-modal .mantine-PasswordInput-input:focus-within {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+:global .account-modal .mantine-Input-input[data-error],
+:global .account-modal .mantine-PasswordInput-input[data-error] {
+  border-color: var(--mantine-color-red-6);
+}
+
+:global .account-modal .mantine-Input-section,
+:global .account-modal .mantine-PasswordInput-visibilityToggle {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+:global
+  .account-modal
+  .mantine-Button-root:not([style*="red"]):not([style*="green"]) {
+  background: var(--app-surface-glass) !important;
+  border: 1px solid transparent;
+  color: #fff !important;
+}
+
+:global
+  .account-modal
+  .mantine-Button-root[data-variant="default"]:not([style*="red"]),
+:global
+  .account-modal
+  .mantine-Button-root[data-variant="subtle"]:not([style*="red"]),
+:global
+  .account-modal
+  .mantine-Button-root[data-variant="outline"]:not([style*="red"]) {
+  background: transparent !important;
+  border-color: var(--app-surface-light);
+}
+
+:global .account-modal .mantine-Button-root[data-disabled],
+:global .account-modal .mantine-Button-root:disabled {
+  opacity: 0.45;
+}
+
+:global .account-modal .mantine-SegmentedControl-root {
+  background: transparent;
+  border: 1px solid var(--app-surface-light);
+}
+
+:global .account-modal .mantine-SegmentedControl-indicator {
+  background: var(--app-surface-light);
+  box-shadow: none;
+}
+
+:global .account-modal .mantine-SegmentedControl-label,
+:global .account-modal .mantine-SegmentedControl-label[data-active] {
+  color: #fff;
+}
+
+:global .account-modal .mantine-Radio-card {
+  background: transparent;
+  border: 1px solid var(--app-surface-light);
+  color: #fff;
+}
+
+:global .account-modal .mantine-Radio-card[data-checked] {
+  background: var(--app-surface-light);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+:global .account-modal .mantine-Switch-track[data-checked],
+:global .account-modal .mantine-Checkbox-input:checked,
+:global .account-modal .mantine-Radio-radio:checked {
+  background-color: var(--mantine-color-blue-6) !important;
+  border-color: var(--mantine-color-blue-6) !important;
+}
+
+:global .account-modal .mantine-Switch-track,
+:global .account-modal .mantine-Checkbox-input,
+:global .account-modal .mantine-Radio-radio {
+  background-color: var(--app-surface-light);
+  border-color: var(--app-surface-light);
+}
+
+:global .account-modal .mantine-Card-root.mantine-Paper-root {
+  background-color: var(--app-surface-light);
+  border: none;
+  color: #fff;
+}
+
+:global .account-modal .mantine-Divider-root {
+  border-color: var(--app-surface-light);
+}
+
+:global .account-dropdown {
+  background: #000;
+  border: 1px solid var(--app-surface-light);
+  color: #fff;
+}
+
+:global .account-option {
+  color: #fff;
+  font-size: 12px;
+}
+
+:global .account-option:hover,
+:global .account-option[data-combobox-selected],
+:global .account-option[data-combobox-active] {
+  background: var(--app-surface-light);
+  color: #fff;
+}
+
+:global .account-dropdown .mantine-Combobox-empty {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+:global .account-menu {
+  background: #000;
+  border: 1px solid var(--app-surface-light);
+  color: #fff;
+}
+:global .account-menu .mantine-Menu-item:not([style*="red"]),
+:global .account-menu .mantine-Menu-item:not([data-color]) {
+  color: #fff;
+}
+:global .account-menu .mantine-Menu-item:hover,
+:global .account-menu .mantine-Menu-item[data-hovered] {
+  background: var(--app-surface-light);
+}
+:global .account-menu .mantine-Menu-item[data-color="red"],
+:global .account-menu .mantine-Menu-item[style*="red"] {
+  color: #ff6b6b;
+}
+:global .account-menu .mantine-Menu-item[data-color="red"]:hover,
+:global .account-menu .mantine-Menu-item[style*="red"]:hover {
+  background: rgba(255, 107, 107, 0.15);
+}
+:global .account-menu .mantine-Menu-item[data-disabled] {
+  opacity: 0.5;
+}
+:global .account-menu .mantine-Menu-divider {
+  border-color: var(--app-surface-light);
+}
+:global .account-menu .mantine-Menu-label {
+  color: rgba(255, 255, 255, 0.65);
+}
