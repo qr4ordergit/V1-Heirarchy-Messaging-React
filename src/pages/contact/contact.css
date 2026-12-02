@@ -192,3 +192,45 @@
   color: var(--app-text-secondary);
   opacity: 0.8;
 }
+
+/* ===== Black modal look ===== */
+.glass-modal.mantine-Modal-content {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* inputs: flat dark grey, white text */
+.glass-modal .mantine-Input-input {
+  background: #2f2f2f;
+  border: 1px solid transparent;
+  color: #fff;
+}
+.glass-modal .mantine-Input-input:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* white placeholders + labels */
+.glass-modal .mantine-Input-input::placeholder,
+.glass-modal .mantine-InputPlaceholder-placeholder {
+  color: #fff;
+  opacity: 0.8;
+}
+.glass-modal .mantine-InputWrapper-label,
+.glass-modal .mantine-Checkbox-label,
+.glass-modal .mantine-Input-section {
+  color: #fff;
+}
+
+/* inner boxes, pills and dropdowns follow the same dark tones */
+.glass-modal .glass-row,
+.glass-modal .glass-box {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.glass-modal .mantine-Pill-root {
+  background: #2f2f2f;
+}
+.glass-dropdown {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
