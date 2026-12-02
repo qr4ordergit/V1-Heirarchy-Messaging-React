@@ -366,40 +366,38 @@ export default function AccessAndPermission({
 
   if (loadingAP) {
     return (
-      <Flex justify="center" align="center" h="calc(100dvh - 120px)">
+      <Flex justify="center" align="center" h="calc(100dvh - 122px)">
         <Loader size="xs" />
       </Flex>
     );
   }
 
   return (
-    <Flex direction="column" h="calc(100dvh - 120px)" gap="md">
+    <Flex direction="column" h="calc(100dvh - 122px)" gap="md">
       <Box
         style={{
           flex: 1,
           minHeight: 0,
           overflow: "hidden",
-          border: "1px solid var(--mantine-color-gray-3)",
-          borderRadius: 10,
         }}
       >
         <ScrollArea h="100%" type="auto" scrollbarSize={0} p={"xs"}>
           <Stack gap={"xs"}>
             <Flex justify={"space-between"} pr={45}>
-              <Text size="xs" fw={"bolder"} c={"gray"} ms={"xs"}>
+              <Text size="xs" fw={"bolder"} c={"white"} ms={"xs"}>
                 {translation(
                   "manage_access_permissions_modal.label_access",
                   "Access",
                 )}
               </Text>
               <Flex gap={2} align={"center"}>
-                <Text size="xs" fw={"bolder"} c={"gray"} ms={"xs"}>
+                <Text size="xs" fw={"bolder"} c={"white"} ms={"xs"}>
                   {translation(
                     "manage_access_permissions_modal.label_share_keyring_categories",
                     "Share Keyring Categories",
                   )}
                 </Text>
-                <IconKey size={14} color={"gray"} />
+                <IconKey size={14} color={"white"} />
               </Flex>
             </Flex>
             {users.map((user) => {
@@ -416,7 +414,6 @@ export default function AccessAndPermission({
                 <Box
                   key={user.id}
                   style={{
-                    border: "1px solid var(--mantine-color-gray-3)",
                     borderRadius: "10px",
                     overflow: "hidden",
                   }}
@@ -428,9 +425,7 @@ export default function AccessAndPermission({
                     style={{
                       padding: "5px 10px",
                       cursor: canUserAccess ? "pointer" : "not-allowed",
-                      background: opend
-                        ? "var(--mantine-color-gray-3)"
-                        : "white",
+                      background: "var(--app-surface-light)",
                     }}
                     onClick={() =>
                       canUserAccess &&
@@ -462,11 +457,11 @@ export default function AccessAndPermission({
                             {user.display_name}
                           </Text>
                           {user.description !== "" ? (
-                            <Text size="xs" c="gray" truncate>
+                            <Text size="xs" c="white" truncate>
                               {user.label} | {user.description}
                             </Text>
                           ) : (
-                            <Text size="xs" c="gray">
+                            <Text size="xs" c="white">
                               {user.label}
                             </Text>
                           )}
@@ -479,7 +474,7 @@ export default function AccessAndPermission({
                           className="min-w-0 flex-1"
                         >
                           {user.label} |{" "}
-                          <span style={{ color: "gray", fontWeight: "normal" }}>
+                          <span style={{ color: "white", fontWeight: "normal" }}>
                             {user.description}
                           </span>
                         </Text>
@@ -502,8 +497,8 @@ export default function AccessAndPermission({
                     >
                       <ActionIcon
                       disabled={!canUserAccess}
-                        variant="subtle"
-                        color="cyan"
+                        variant="transparent"
+                        color="white"
                         radius={"sm"}
                         size={"sm"}
                         onClick={(e) => {
@@ -518,6 +513,7 @@ export default function AccessAndPermission({
                           });
                           fetchKeyringCategoryData(user.id);
                         }}
+                        bg={"transparent"}
                       >
                         <IconKey size={14} />
                       </ActionIcon>
@@ -532,9 +528,9 @@ export default function AccessAndPermission({
                   </Flex>
                   {opend && (
                     <Stack
-                      bg="white"
+                      bg="var(--app-surface-light)"
                       style={{
-                        borderTop: "1px solid var(--mantine-color-gray-3)",
+                        borderTop: "1px solid white",
                       }}
                       gap={"lg"}
                       pl={{ base: "xs", xs: "xl" }}
@@ -581,7 +577,7 @@ export default function AccessAndPermission({
                       {Object.entries(account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS).map(
                         ([groupKey, permissions]) => (
                           <Stack key={groupKey} gap="xs">
-                            <Text size="xs" fw={"bolder"} c={"gray"}>
+                            <Text size="xs" fw={"bolder"} c={"white"}>
                               {translation(
                                 `permission_group_labels.${groupKey}`,
                                 COMMON_PERMISSION_GROUP_LABELS[groupKey] ??
@@ -646,6 +642,7 @@ export default function AccessAndPermission({
           onClick={handleSave}
           disabled={loading}
           loading={loading}
+                  color="var(--app-surface-glass)"
         >
           {translation(
             "manage_access_permissions_modal.btn_save_changes",
@@ -655,6 +652,7 @@ export default function AccessAndPermission({
       </Flex>
 
       <Modal
+      className="custom-modal"
         centered
         opened={openedShareKeyringCategory}
         onClose={() => {
@@ -705,10 +703,12 @@ export default function AccessAndPermission({
                 )}
               >
                 <ActionIcon
-                  variant="subtle"
+                  variant="transparent"
                   size="md"
                   style={{ flexShrink: 0 }}
                   onClick={handleSelectAll}
+                  c={"white"}
+                  bg={"transparent"}
                 >
                   <IconChecks size={16} />
                 </ActionIcon>
@@ -720,6 +720,7 @@ export default function AccessAndPermission({
                 onClick={saveSharedKeyringCategories}
                 disabled={sharedKCLoading.update}
                 loading={sharedKCLoading.update}
+                color="var(--app-surface-glass)"
               >
                 {translation(
                   "manage_access_permissions_modal.btn_save_changes",

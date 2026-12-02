@@ -22,6 +22,7 @@ import FeaturesSection, { type FeatureRowRendered } from "./FeaturesSection";
 import BillingSection, { type BillingItem } from "./BillingSection";
 import classes from "../accounts/Accounts.module.css";
 import logo from "../../assets/logo.png";
+import "./usageBilling.css";
 
 export type { FeatureRowRendered };
 
@@ -116,6 +117,12 @@ export default function UsageBilling() {
         parseFloat(inv.amount_outstanding || "0") > 0,
     );
   }, [invoices]);
+
+  // true when the invoices API response already contains the selected month
+  const selectedPeriodHasInvoice = useMemo(
+    () => invoices.some((inv) => inv.period === selectedPeriod),
+    [invoices, selectedPeriod],
+  );
 
   const accruedFrom = estimateData?.accrued_from;
   const accruedThrough = estimateData?.accrued_through;
@@ -548,14 +555,8 @@ export default function UsageBilling() {
   };
 
   return (
-    <div
-      style={{
-        minHeight: "calc(100vh - 80px)",
-        padding: "24px 16px",
-        backgroundColor: "#f8f9fa",
-      }}
-    >
-      <Container size="lg">
+    <div className="billing-page">
+      <Container size="lg" p={0}>
         {/* Top Header */}
         <Group justify="flex-start" align="center" gap="md" mb="lg">
           <Tooltip
@@ -564,7 +565,9 @@ export default function UsageBilling() {
             withArrow
           >
             <ActionIcon
-              variant="default"
+              variant="subtle"
+              color="white"
+              className="billing-back"
               size="lg"
               radius="md"
               onClick={() => navigate(-1)}
@@ -579,7 +582,9 @@ export default function UsageBilling() {
 
           <Group gap="sm" align="center">
             <img src={logo} alt="Ukrchat logo" className={classes.brandLogo} />
-            <Text className={classes.brand}>Ukrchat.com</Text>
+            <Text className={classes.brand} style={{ color: "#fff" }}>
+              Ukrchat.com
+            </Text>
           </Group>
         </Group>
 
@@ -605,9 +610,9 @@ export default function UsageBilling() {
         </Stack>
 
         {loadingData ? (
-          <Paper withBorder radius="md" p="xl" bg="white">
+          <Paper withBorder radius="md" p="xl">
             <Group justify="center" gap="sm">
-              <Loader size="sm" color="indigo" />
+              <Loader size="sm" color="white" />
               <Text size="sm" c="dimmed">
                 {translation(
                   "account_billing.loadingBillingData",
@@ -622,7 +627,6 @@ export default function UsageBilling() {
             radius="md"
             defaultValue="features"
             styles={{
-              item: { backgroundColor: "#ffffff", border: "1px solid #e9ecef" },
               control: { padding: "16px 20px" },
               content: { padding: "8px 20px 20px 20px" },
             }}
@@ -654,6 +658,7 @@ export default function UsageBilling() {
               onPeriodChange={handlePeriodChange}
               totalEstimatedCost={totalEstimatedCost}
               isInvoiceGenerated={isInvoiceGenerated}
+              selectedPeriodHasInvoice={selectedPeriodHasInvoice}
             />
           </Accordion>
         )}

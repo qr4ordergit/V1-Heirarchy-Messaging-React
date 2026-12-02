@@ -1,0 +1,254 @@
+/* Glass styles for the Profile page (uses your --app-* variables).
+   NOTE: no backdrop-filter on .profile-panel on purpose – it would break the
+   `fixed` mobile footer links (backdrop-filter makes the panel the containing block). */
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--app-surface-panel);
+  border: 1px solid var(--app-border-light);
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+}
+.profile-panel-scroll {
+  overflow-y: auto;
+}
+.profile-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.profile-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Text helpers */
+.profile-title {
+  color: #fff;
+}
+.profile-sub {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}
+.profile-muted {
+  color: var(--app-text-secondary);
+  opacity: 0.6;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Header avatar */
+.profile-avatar {
+  --avatar-bg: var(--app-surface-dark);
+  --avatar-color: #fff;
+  border: 2px solid var(--app-border-light);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.profile-avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--app-border-light);
+  background: var(--app-surface-dark);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.profile-avatar-edit:hover {
+  background: var(--app-surface-darker);
+}
+
+/* Collapsible section card */
+.glass-card {
+  width: 100%;
+  background: var(--app-surface-light);
+  border-radius: 12px;
+  color: #fff;
+}
+.glass-card-header {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+}
+.glass-card-header:hover {
+  background: var(--app-surface-light-hover);
+}
+.glass-card-icon {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--app-surface-dark);
+  color: #fff;
+  display: flex;
+}
+.glass-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--app-border-light);
+}
+
+/* Inner rows (info rows, tag rows, keyring rows, key/value rows) */
+.glass-row {
+  background: var(--app-surface-darker);
+  border: 1px solid var(--app-border-light);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.glass-row-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.glass-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.glass-dashed-btn {
+  border: 1px dashed var(--app-border-light);
+  background: transparent;
+  color: #fff;
+}
+.glass-dashed-btn:hover {
+  background: var(--app-surface-light-hover);
+}
+
+/* Inputs (page + modals) */
+.profile-panel .mantine-Input-input,
+.glass-modal .mantine-Input-input {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.profile-panel .mantine-Input-input::placeholder,
+.glass-modal .mantine-Input-input::placeholder {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}
+.profile-panel .mantine-Input-section,
+.glass-modal .mantine-Input-section {
+  color: var(--app-text-secondary);
+}
+.profile-panel .mantine-InputWrapper-label,
+.glass-modal .mantine-InputWrapper-label {
+  color: var(--app-text-secondary);
+}
+.glass-modal .mantine-PasswordInput-innerInput {
+  color: #fff;
+}
+.glass-modal .mantine-PasswordInput-visibilityToggle {
+  color: #fff;
+}
+
+/* Modals */
+.glass-modal.mantine-Modal-content {
+  background: var(--app-surface-dark);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.glass-modal-header.mantine-Modal-header {
+  background: transparent;
+}
+.glass-modal-title,
+.glass-modal-close {
+  color: #fff;
+}
+.glass-modal .mantine-Divider-root {
+  --divider-color: var(--app-border-light);
+}
+.glass-modal .mantine-Divider-label {
+  color: var(--app-text-secondary);
+}
+.qr-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #fff; /* keep white so the QR code stays scannable */
+  border-radius: 16px;
+}
+
+/* Footer links */
+.profile-link {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.profile-link:hover {
+  color: #fff;
+}
+.profile-footer-fixed {
+  background: var(--app-surface-dark);
+}
+
+.whitePlaceholder input::placeholder{
+     color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ===== Black modal look ===== */
+.glass-modal.mantine-Modal-content {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* inputs: flat dark grey, white text */
+.glass-modal .mantine-Input-input {
+  background: #2f2f2f;
+  border: 1px solid transparent;
+  color: #fff;
+}
+.glass-modal .mantine-Input-input:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* white placeholders + labels */
+.glass-modal .mantine-Input-input::placeholder,
+.glass-modal .mantine-InputPlaceholder-placeholder {
+  color: #fff;
+  opacity: 0.8;
+}
+.glass-modal .mantine-InputWrapper-label,
+.glass-modal .mantine-Checkbox-label,
+.glass-modal .mantine-Input-section {
+  color: #fff;
+}
+
+/* inner boxes, pills and dropdowns follow the same dark tones */
+.glass-modal .glass-row,
+.glass-modal .glass-box {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.glass-modal .mantine-Pill-root {
+  background: #2f2f2f;
+}
+.glass-dropdown {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}

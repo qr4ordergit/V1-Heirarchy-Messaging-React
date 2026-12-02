@@ -1,0 +1,168 @@
+.billing-page {
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--app-background);
+  background-attachment: fixed;
+  color: #fff;
+
+  --mantine-color-text: #fff;
+  --mantine-color-dimmed: var(--app-text-secondary);
+  --mantine-color-body: transparent;
+  --mantine-color-default: var(--app-surface-light);
+  --mantine-color-default-hover: var(--app-surface-light-hover);
+  --mantine-color-default-color: #fff;
+  --mantine-color-default-border: var(--app-border-light);
+}
+
+/* Header back button */
+.billing-back {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+}
+.billing-back:hover {
+  background: var(--app-surface-light-hover);
+}
+
+/* Accordion sections (outer + nested) */
+.billing-page .mantine-Accordion-root .mantine-Accordion-item {
+  background: var(--app-surface-panel);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.billing-page .billing-alert .mantine-Accordion-root .mantine-Accordion-item {
+  background: var(--app-surface-dark);
+}
+.billing-page .mantine-Accordion-control:hover {
+  background: var(--app-surface-light-hover);
+}
+.billing-page .mantine-Accordion-chevron {
+  color: #fff;
+}
+
+/* Cards / papers */
+.billing-page .mantine-Paper-root {
+  background: var(--app-surface-panel);
+  border-color: var(--app-border-light);
+  color: #fff;
+}
+.billing-page .mantine-Paper-root.billing-box {
+  background: var(--app-surface-darker);
+  border: 1px solid var(--app-border-light);
+}
+.billing-page .mantine-Paper-root.billing-alert {
+  background: rgba(250, 82, 82, 0.12);
+  border: 1px solid rgba(255, 135, 135, 0.45);
+}
+.billing-page .mantine-Paper-root.billing-alert-sm {
+  background: rgba(250, 82, 82, 0.16);
+  border: 1px solid rgba(255, 135, 135, 0.4);
+}
+/* best-effort for components that still use bg="white" / bg="gray.0" */
+.billing-page [style*="background: var(--mantine-color-white)"],
+.billing-page [style*="background: var(--mantine-color-gray-0)"] {
+  background: var(--app-surface-darker) !important;
+}
+
+/* Loading overlay on the daily breakdown card */
+.billing-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  border-radius: inherit;
+  background: rgba(40, 40, 52, 0.65);
+}
+
+/* Date-range chip */
+.billing-chip {
+  background: var(--app-surface-light);
+  color: #fff;
+  border: 1px solid var(--app-border-light);
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* Inputs / selects */
+.billing-page .mantine-Input-input {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.billing-page .mantine-Input-section {
+  color: var(--app-text-secondary);
+}
+.billing-dropdown {
+  background: var(--app-surface-dark);
+  border: 1px solid var(--app-border-light);
+}
+.billing-option {
+  color: #fff;
+}
+.billing-option:hover,
+.billing-option[data-combobox-selected] {
+  background: var(--app-highlight);
+}
+
+/* Dividers + tables */
+.billing-page .mantine-Divider-root {
+  --divider-color: var(--app-border-light);
+}
+.billing-page .mantine-Table-table {
+  --table-border-color: var(--app-border-light);
+  --table-hover-color: var(--app-highlight);
+  --table-highlight-on-hover-color: var(--app-highlight);
+  --table-striped-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.billing-page .mantine-Table-thead {
+  background: var(--app-surface-darker);
+}
+.billing-page .mantine-Table-th {
+  color: var(--app-text-secondary);
+}
+
+/* Mobile list that replaces the table on small screens */
+.billing-mobile-item {
+  background: var(--app-surface-darker);
+  border: 1px solid var(--app-border-light);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* PDF preview frame stays light so the document is readable */
+.billing-pdf-frame {
+  width: 100%;
+  height: 550px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--app-border-light);
+  background: #fff;
+}
+.billing-pdf-state {
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--app-surface-darker);
+}
+
+@media (max-width: 600px) {
+  .billing-page {
+    padding: 16px 10px;
+  }
+  .billing-pdf-frame {
+    height: 420px;
+  }
+}
+
+/* Upgrade banner under the paid-features table */
+.billing-page .mantine-Paper-root.billing-upgrade-banner {
+  background: rgba(76, 110, 245, 0.18);
+  border: none;
+  border-top: 1px solid var(--app-border-light);
+}

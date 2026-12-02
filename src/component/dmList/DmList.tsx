@@ -263,7 +263,7 @@ const DmList = ({ viewportRef }: DmListProps) => {
   return !loading ? (
     filteredDMs.length > 0 ? (
       <>
-        <Stack gap={4} pb={50}>
+        <Stack gap={"sm"} pb={50}>
           {filteredDMs.map((conversation) => (
             <ConversationItem
               key={conversation._id}
@@ -301,10 +301,12 @@ const DmList = ({ viewportRef }: DmListProps) => {
           right={10}
           size={30}
           onClick={loadDMs}
+          color={"var(--app-surface-dark)"}
         >
           <IconRefresh size={15} />
         </ActionIcon>
         <Modal
+        className="custom-modal"
           opened={deleteOpened}
           onClose={() => {
             setDeleteOpened(false);
@@ -326,7 +328,7 @@ const DmList = ({ viewportRef }: DmListProps) => {
 
           <Group justify="flex-end" mt="lg">
             <Button
-              color="red"
+              color="var(--app-surface-glass)"
               size="compact-xs"
               loading={loading}
               onClick={() => {
@@ -336,7 +338,7 @@ const DmList = ({ viewportRef }: DmListProps) => {
               {translation("chat_page.btn_temp_del", "Temporary Delete")}
             </Button>
             <Button
-              color="red"
+              color="var(--app-surface-glass)"
               size="compact-xs"
               loading={loading}
               onClick={() => {

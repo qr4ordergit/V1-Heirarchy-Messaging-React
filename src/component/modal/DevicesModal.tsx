@@ -28,6 +28,7 @@ import { ClearStore } from "../../store/clear.store";
 import { ROUTES } from "../../router/routes";
 
 interface Props {
+  className?: string;
   opened: boolean;
   onClose: () => void;
 }
@@ -46,7 +47,7 @@ const formatDate = (value?: string) => {
   return Number.isNaN(d.getTime()) ? value : d.toLocaleString();
 };
 
-export default function DevicesModal({ opened, onClose }: Props) {
+export default function DevicesModal({ opened, onClose, className }: Props) {
   const navigate = useNavigate();
   const clearTokens = useAuthStore((s) => s.clearTokens);
 
@@ -94,6 +95,7 @@ export default function DevicesModal({ opened, onClose }: Props) {
 
   return (
     <Modal
+      className={className}
       opened={opened}
       onClose={onClose}
       title="Logged-in devices"

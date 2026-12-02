@@ -8,6 +8,7 @@ import { API_ENDPOINTS, withTargetUser } from "../../utils/constant";
 import { api } from "../../api/axios";
 import { handleApiError } from "../../utils/errorHandler";
 import { useTranslation } from "../../store/language/language.store";
+import "../../pages/contact/contact.css";
 
 interface ContactModalProps {
   opened: boolean;
@@ -19,6 +20,21 @@ interface ContactModalProps {
 
 type FormState = ContactFormValues;
 
+const glassModal = {
+  content: "glass-modal",
+  header: "glass-modal-header",
+  title: "glass-modal-title",
+  close: "glass-modal-close",
+};
+
+const EMPTY_FORM: FormState = {
+  username: "",
+  name: "",
+  phone: "",
+  email: "",
+  passKey: "",
+};
+
 const ContactModal = ({
   opened,
   onClose,
@@ -26,14 +42,7 @@ const ContactModal = ({
   onSave,
   loading = false,
 }: ContactModalProps) => {
-  const [form, setForm] = useState<FormState>({
-    username: "",
-    name: "",
-    phone: "",
-    email: "",
-    passKey: "",
-  });
-
+  const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [showPassKeyField, setShowPassKeyField] = useState<boolean>(false);
   const [verifying, setVerifying] = useState<boolean>(false);
 
@@ -48,48 +57,18 @@ const ContactModal = ({
         email: contact.email,
         passKey: "",
       });
-      setShowPassKeyField(false);
     } else {
-      setForm({
-        username: "",
-        name: "",
-        phone: "",
-        email: "",
-        passKey: "",
-      });
-      setShowPassKeyField(false);
+      setForm(EMPTY_FORM);
     }
+    setShowPassKeyField(false);
   }, [contact, opened]);
 
   const handleChange = (field: keyof FormState, value: string) => {
-    setForm((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setForm((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = async () => {
     const contactUserId = form.username.split("#")[1] || form.username.trim();
-
-    // if (!contactUserId) {
-    //   notifications.show({
-    //     title: "",
-    //     message: "Username is required.",
-    //     color: "red",
-    //     icon: <IconX size={18} />,
-    //   });
-    //   return;
-    // }
-
-    // if (!form.name.trim()) {
-    //   notifications.show({
-    //     title: "",
-    //     message: "Name is required.",
-    //     color: "red",
-    //     icon: <IconX size={18} />,
-    //   });
-    //   return;
-    // }
 
     if (contact) {
       await onSave(form, false);
@@ -101,9 +80,7 @@ const ContactModal = ({
       try {
         const response = await api.post(
           withTargetUser(API_ENDPOINTS.VERIFY_USER),
-          {
-            contact_user_id: contactUserId,
-          },
+          { contact_user_id: contactUserId },
         );
 
         const data = response.data;
@@ -159,6 +136,7 @@ const ContactModal = ({
     <Modal
       opened={opened}
       onClose={onClose}
+      classNames={glassModal}
       centered
       radius="lg"
       size="lg"

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { notifications } from "@mantine/notifications";
 import { IconAlertCircle, IconCheck } from "@tabler/icons-react";
 import { useAuthStore } from "../../store/auth/auth.store";
@@ -42,16 +42,12 @@ export default function useBillingApi() {
     Record<string, boolean>
   >({});
 
-  // Current active cycle
-  const currentPeriod = useMemo(() => {
-    if (availablePeriods.length > 0) return availablePeriods[0];
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    return `${year}-${month}`;
-  }, [availablePeriods]);
+  // Ignores slow responses when the user switches months quickly
+  const requestIdRef = useRef(0);
 
   const loadBillingData = async (period: string, isInitial = false) => {
+    const reqId = ++requestIdRef.current;
+
     if (isInitial) {
       setLoadingData(true);
     } else {
@@ -99,11 +95,20 @@ export default function useBillingApi() {
         ) {
           setSelectedPeriod(estimateRes.availablePeriods[0]);
         }
+      } else {
+        // Month changed: ask the estimate API for that month (?period=YYYY-MM)
+        const estimateRes = await getEstimateApi(period);
+        if (reqId !== requestIdRef.current) return; // a newer request won
+
+        setEstimateData(estimateRes?.estimate ?? null);
+        setIsInvoiceGenerated(Boolean(estimateRes?.invoiceGenerated));
       }
+    } catch (error) {
+      console.error("loadBillingData failed:", error);
     } finally {
       if (isInitial) {
         setLoadingData(false);
-      } else {
+      } else if (reqId === requestIdRef.current) {
         setLoadingPeriod(false);
       }
     }
@@ -152,67 +157,11 @@ export default function useBillingApi() {
     });
   };
 
-  // Month change: skip if current active month, call download api for older months
-  const handlePeriodChange = async (val: string | null) => {
+  // Month change: just load that month's estimate (no invoice download here)
+  const handlePeriodChange = (val: string | null) => {
     if (!val || val === selectedPeriod) return;
     setSelectedPeriod(val);
-
-    if (val === currentPeriod) {
-      return;
-    }
-
-    setDownloadingPeriod(val);
-    try {
-      const res = await downloadInvoicePdfApi(val);
-
-      if (res?.error) {
-        notifications.show({
-          title: "",
-          message: res.error,
-          color: "orange",
-          icon: <IconAlertCircle size={16} />,
-        });
-      } else {
-        const downloadUrl =
-          res?.download_url ||
-          (res as any)?.url ||
-          (res as any)?.pdf?.url ||
-          (res as any)?.pdf_url;
-
-        if (downloadUrl) {
-          window.open(downloadUrl, "_blank", "noopener,noreferrer");
-          notifications.show({
-            title: "",
-            message: translation(
-              "account_billing.notiInvoiceDownloadStarted",
-              "Invoice download started.",
-            ),
-            color: "blue",
-            icon: <IconCheck size={16} />,
-          });
-        } else {
-          notifications.show({
-            title: "",
-            message: translation(
-              "account_billing.errInvoiceUrlMissing",
-              "Invoice PDF link is not available.",
-            ),
-            color: "red",
-          });
-        }
-      }
-    } catch {
-      notifications.show({
-        title: "",
-        message: translation(
-          "account_billing.failedToDownloadInvoice",
-          "Failed to download invoice.",
-        ),
-        color: "red",
-      });
-    } finally {
-      setDownloadingPeriod(null);
-    }
+    loadBillingData(val);
   };
 
   const handleDownloadInvoice = async (e: MouseEvent, periodStr: string) => {

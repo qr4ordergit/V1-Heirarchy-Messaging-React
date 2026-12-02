@@ -321,10 +321,18 @@ export default function BulkUploadPanel({
             wrap="nowrap"
             p="md"
             className={classes.row}
-            style={{ borderRadius: 12, border: "1px solid #e7e5f3" }}
+            style={{
+              borderRadius: 12,
+              border: "1px solid var(--app-surface-light)",
+            }}
           >
             <Group gap="sm" wrap="nowrap">
-              <ThemeIcon size={36} radius="xl" variant="light" color="indigo">
+              <ThemeIcon
+                size={36}
+                radius="xl"
+                variant="filled"
+                color="var(--app-surface-light)"
+              >
                 <IconFileSpreadsheet size={18} />
               </ThemeIcon>
               <div>
@@ -351,6 +359,15 @@ export default function BulkUploadPanel({
           <Alert
             variant="light"
             color="gray"
+            styles={{
+              root: {
+                background: "var(--app-surface-light)",
+                color: "#fff",
+              },
+              title: { color: "#fff" },
+              message: { color: "#fff" },
+              icon: { color: "#fff" },
+            }}
             icon={<IconInfoCircle size={16} />}
             title={translation(
               "bulk_upload.titleBeforeYouUpload",
@@ -414,14 +431,20 @@ export default function BulkUploadPanel({
             style={{
               cursor: "pointer",
               borderRadius: 12,
-              border: `2px dashed ${isDragging ? "#7c5cff" : "#d3d0e6"}`,
-              background: isDragging ? "#f1eefe" : "#faf9fd",
+              border: `2px dashed ${isDragging ? "#7c5cff" : "rgba(255,255,255,0.3)"}`,
+              background: isDragging
+                ? "var(--app-surface-light)"
+                : "transparent",
               transition: "border-color 150ms ease, background 150ms ease",
               padding: "28px 16px",
             }}
           >
             <Group justify="center" gap="md">
-              <IconUpload size={32} stroke={1.5} color="#7a7791" />
+              <IconUpload
+                size={32}
+                stroke={1.5}
+                color="rgba(255,255,255,0.65)"
+              />
               <div>
                 <Text size="sm" fw={600} ta="center">
                   {selectedFile

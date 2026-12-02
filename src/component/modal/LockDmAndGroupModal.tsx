@@ -213,6 +213,7 @@ const LockDmAndGroupModal = ({ data, onClose }: Props) => {
 
   return (
     <Modal
+    className="custom-modal"
       opened={data.open}
       onClose={() => onClose(false)}
       title={
@@ -329,9 +330,9 @@ const LockDmAndGroupModal = ({ data, onClose }: Props) => {
           <Flex justify={"end"}>
             <Button
               size="compact-xs"
-              variant="outline"
               onClick={handleSubmit}
               loading={loading.update}
+              color="var(--app-surface-glass)"
             >
               {translation("chat_page.label_btn_submit", "Submit")}
             </Button>

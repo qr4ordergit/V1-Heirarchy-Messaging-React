@@ -15,6 +15,7 @@ export const ENDPOINTS = {
     GET: "/message",
     DELETE: "/message",
     PUT: "/message",
+    SEEN: "/message_seen"
   },
   CHAT_HANDLER: {
     PUT: "/media-encryption"

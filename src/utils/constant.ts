@@ -6,6 +6,54 @@ import { useAuthStore } from "../store/auth/auth.store";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+export const APP_THEME = {
+  background: {
+    purple: "#565988",
+    dark: "#2a2b35",
+    gradient:
+      "radial-gradient(ellipse 1000px 520px at 0px 100%, #3f405b 0%, rgba(63, 64, 91, 0) 100%), linear-gradient(153deg, transparent 47.5%, #2a2b35 47.5%), linear-gradient(200deg, #696caa 0%, #5f6299 13%, #5a5d90 21%, #565988 38%, #52547f 70%, #494b6f 82%, #3f405b 93%, #3b3c56 100%)",
+  },
+
+  surfaceLight: "rgba(190, 190, 190, 0.28)",
+  surfaceLightHover: "rgba(190, 190, 190, 0.36)",
+
+  surfaceGlass: "rgba(74, 74, 74, 0.5)",
+
+  surfacePanel: "rgba(74, 74, 74, 0.45)",
+
+  surfaceDark: "rgba(52, 52, 66, 0.95)",
+
+  surfaceDarker: "rgba(40, 40, 44, 0.6)",
+
+  surfaceFrame: "rgba(255, 255, 255, 0.03)",
+
+  borderLight: "rgba(255, 255, 255, 0.28)",
+  highlight: "rgba(255, 255, 255, 0.18)",
+  textPrimary: "#ffffff",
+  textSecondary: "#e3e5ee",
+  accent: "#4f8cff",
+} as const;
+
+export const applyAppTheme = (): void => {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement.style;
+  root.setProperty("--app-background", APP_THEME.background.gradient);
+  root.setProperty("--app-background-purple", APP_THEME.background.purple);
+  root.setProperty("--app-background-dark", APP_THEME.background.dark);
+  root.setProperty("--app-surface-glass", APP_THEME.surfaceGlass);
+  root.setProperty("--app-border-light", APP_THEME.borderLight);
+  root.setProperty("--app-surface-frame", APP_THEME.surfaceFrame);
+  root.setProperty("--app-surface-dark", APP_THEME.surfaceDark);
+  root.setProperty("--app-surface-darker", APP_THEME.surfaceDarker);
+  root.setProperty("--app-surface-panel", APP_THEME.surfacePanel);
+  root.setProperty("--app-surface-light", APP_THEME.surfaceLight);
+  root.setProperty("--app-surface-light-hover", APP_THEME.surfaceLightHover);
+  root.setProperty("--app-highlight", APP_THEME.highlight);
+  root.setProperty("--app-text-primary", APP_THEME.textPrimary);
+  root.setProperty("--app-text-secondary", APP_THEME.textSecondary);
+  root.setProperty("--app-accent", APP_THEME.accent);
+};
+
 export const API_BASE_URL =
   "https://53mxdgl1ok.execute-api.eu-central-1.amazonaws.com/dev/api";
 export const API_BASE_URL2 =
@@ -120,6 +168,8 @@ export const TRIGGERS = {
   chatPasswordModal: "chatPasswordModal",
   chatPasswordPayload: "chatPasswordPayload",
   groupInfoModal: "groupInfoModal",
+  tagsForNewMsgModal: "tagsForNewMsgModal",
+  tagsForNewMsgModal_payload: "tagsForNewMsgModal_payload"
 };
 
 export const OPENERS = {
@@ -244,9 +294,6 @@ export const USER_TO_USER_PERMISSIONS = {
 };
 
 export const BOT_COMMON_PERMISSION = {
-   "bot-messages": {
-    read: false,
-  },
   chat: {
     "history-get": false,
     start: false,
@@ -260,6 +307,9 @@ export const BOT_COMMON_PERMISSION = {
     "manual-password": false,
     DMchat_lock: false,
     DMchat_unlock: false,
+  },
+  "bot-messages": {
+    read: false,
   },
   groups: {
     read: false,
@@ -297,13 +347,6 @@ export const BOT_USER_PERMISSIONS = {
   },
   tags: {
     read: false,
-    create: false,
-    update: false,
-    delete: false,
-  },
-  "sub-users": {
-    read: false,
-    "bulk-create": false,
     create: false,
     update: false,
     delete: false,
@@ -427,11 +470,10 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "chat-export|read": "View",
   "chat-export|create": "Allow",
 
-  // Manage Sub Accounts
-  "sub-users|bulk-create" : "Create Bulk Accounts",
-  "sub-users|create": "Create Single Account",
+  // Manage Subuser
+  "sub-users|create": "Create",
   "sub-users|read": "View",
-  "sub-users|update": "Update",
+  "sub-users|update": "Update Profile",
   "sub-users|delete": "Delete",
   "sub-users|permission-update": "Access & Permissions",
   "sub-users|reset-password": "Reset Password",
@@ -465,7 +507,7 @@ export const COMMON_PERMISSION_GROUP_LABELS: Record<string, string> = {
   "scheduled-messages": "Scheduled Messages",
   "disappearing-messages": "Disappearing Messages",
   "chat-export": "Export Chats",
-  "sub-users": "Manage Subuser Accounts",
+  "sub-users": "Manage Subuser Account",
   "user-account": "Manage Account",
   "users-accesstree": "Manage Subuser's Accessed Accounts Access & Permissions",
 

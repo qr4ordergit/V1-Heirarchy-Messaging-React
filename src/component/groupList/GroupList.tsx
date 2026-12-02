@@ -159,7 +159,7 @@ const GroupList = () => {
   return !loading ? (
     filteredGroups.length > 0 ? (
       <>
-        <Stack gap={4} pb={50}>
+        <Stack gap={"sm"} pb={50}>
           {filteredGroups.map((groups) => (
             <GroupsItem
               key={groups._id}
@@ -190,10 +190,12 @@ const GroupList = () => {
           right={10}
           size={30}
           onClick={loadGroups}
+          color="var(--app-surface-dark)"
         >
           <IconRefresh size={15} />
         </ActionIcon>
         <Modal
+        className="custom-modal"
           opened={leaveOpened}
           onClose={() => {
             setLeaveOpened(false);
@@ -212,7 +214,7 @@ const GroupList = () => {
 
           <Group justify="flex-end" mt="lg">
             <Button
-              color="red"
+              color="var(--app-surface-glass)"
               size="compact-xs"
               loading={loading}
               onClick={() => {

@@ -8,4 +8,138 @@ body {
   & ::placeholder {
     font-family: "Inter", sans-serif;
   }
+
+  background: var(
+    --app-background,
+    radial-gradient(
+      ellipse 1000px 520px at 0px 100%,
+      #3f405b 0%,
+      rgba(63, 64, 91, 0) 100%
+    ),
+    linear-gradient(153deg, transparent 47.5%, #2a2b35 47.5%),
+    linear-gradient(
+      200deg,
+      #696caa 0%,
+      #5f6299 13%,
+      #5a5d90 21%,
+      #565988 38%,
+      #52547f 70%,
+      #494b6f 82%,
+      #3f405b 93%,
+      #3b3c56 100%
+    )
+  );
+  background-attachment: fixed;
+}
+
+.replyChatContainer {
+  position: relative;
+  isolation: isolate;
+}
+
+.replyChatContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  backdrop-filter: brightness(1.3);
+}
+
+.chattingSectionTopBlur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  z-index: 2;
+  pointer-events: none; /* let clicks/scroll pass through */
+
+  background: rgba(0, 0, 0, 0.192);
+  -webkit-backdrop-filter: blur(50px); /* Safari */
+  backdrop-filter: blur(50px);
+
+  /* fade the blur out toward the bottom */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+.hide-scrollbar {
+  overflow: auto; /* or scroll */
+
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* IE and Edge (old) */
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-modal{
+  color: white;
+}
+
+.custom-modal .mantine-Paper-root{
+  background-color: black;
+}
+.custom-modal .mantine-Modal-header{
+  background-color: black;
+}
+
+.custom-modal .mantine-Modal-header .mantine-CloseButton-root{
+  color: white;
+  background-color: black;
+}
+
+.custom-modal .mantine-MultiSelect-input{
+  background-color: var(--app-surface-light);
+  border: none;
+}
+
+.custom-modal .mantine-MultiSelect-inputField::placeholder{
+  color: white;
+}
+
+.custom-modal .mantine-MultiSelect-section .mantine-InputClearButton-root{
+background-color: transparent !important;
+color: white;
+}
+
+.custom-modal .mantine-MultiSelect-section svg{
+background-color: transparent !important;
+color: white;
+}
+
+.custom-modal .mantine-Select-input{
+  background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Select-input::placeholder{
+  color: white !important;
+}
+
+.custom-modal .mantine-Select-section svg{
+  color: white;
+}
+
+.custom-modal .mantine-PinInput-input{
+   background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Input-input{
+   background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Input-input::placeholder{
+  color: white !important;
 }
