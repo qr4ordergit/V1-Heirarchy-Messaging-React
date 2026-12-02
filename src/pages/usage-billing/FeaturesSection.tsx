@@ -190,7 +190,7 @@ export default function FeaturesSection({
         }
       >
         <div>
-          <Text fw={600} size="md">
+          <Text fw={700} size="md" c="white">
             {translation(
               "account_billing.accordionFeaturesTitle",
               "Features & Usage",

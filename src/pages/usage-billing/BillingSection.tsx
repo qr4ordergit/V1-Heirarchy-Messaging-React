@@ -120,7 +120,7 @@ export default function BillingSection({
         }
       >
         <div>
-          <Text fw={600} size="md">
+          <Text fw={700} size="md" c="white">
             {translation(
               "account_billing.accordionBillingTitle",
               "Billing & Invoices",
@@ -184,7 +184,7 @@ export default function BillingSection({
                         >
                           <Stack gap={2}>
                             <Group gap="xs">
-                              <Text fw={700} size="sm">
+                              <Text fw={700} size="sm" c="white">
                                 {formatPeriodMonth(inv.period, curtLang)}
                               </Text>
                               <Badge size="xs" color="red" variant="light">
