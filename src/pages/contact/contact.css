@@ -1,0 +1,194 @@
+.contact-panel {
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--app-surface-panel);
+  border: 1px solid var(--app-border-light);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.contact-panel-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+}
+.glass-search-input {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+  border-radius: 8px;
+  color: #fff;
+}
+.glass-search-input::placeholder {
+  color: var(--app-text-primary) !important;
+  opacity: 0.8;
+}
+.glass-search-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.glass-search-section {
+  color: var(--app-text-secondary);
+}
+.pill-list {
+  display: flex;
+  gap: 6px;
+  border: none;
+}
+.pill-list::before {
+  display: none;
+}
+.pill-tab {
+  flex: 0 0 auto;
+  height: 26px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border-light);
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pill-tab:hover {
+  background: var(--app-surface-light-hover);
+}
+.pill-tab[data-active="true"] {
+  background: var(--app-surface-dark);
+  border-color: transparent;
+}
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.chat-card {
+  background: var(--app-surface-light);
+  border-radius: 10px;
+  padding: 10px;
+  transition: background 0.15s ease;
+}
+.chat-card:hover {
+  background: var(--app-surface-light-hover);
+}
+.chat-card .mantine-Avatar-root {
+  --avatar-bg: var(--app-surface-dark);
+  --avatar-color: #fff;
+  --avatar-radius: 10px;
+}
+.chat-card .mantine-Text-root {
+  color: #fff;
+}
+.chat-card .chat-card-sub {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}
+.chat-empty {
+  color: var(--app-text-secondary);
+  text-align: center;
+  padding: 60px 0;
+}
+.invite-card {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+  border-radius: 10px;
+  color: #fff;
+}
+.selected-members {
+  background: var(--app-surface-darker);
+  border: 1px solid var(--app-border-light);
+  border-radius: 8px;
+}
+.mantine-Menu-dropdown {
+  background: var(--app-surface-dark);
+  border: 1px solid var(--app-border-light);
+}
+.mantine-Menu-item {
+  color: #fff;
+}
+.mantine-Menu-item:hover {
+  background: var(--app-highlight);
+}
+
+/* Shared glass modal styles – same look as the Profile modals.
+   Put this file next to ContactModal.tsx / CreateGroupModal.tsx. */
+
+/* Modal shell */
+.glass-modal.mantine-Modal-content {
+  background: var(--app-surface-dark);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.glass-modal-header.mantine-Modal-header {
+  background: transparent;
+}
+.glass-modal-title,
+.glass-modal-close {
+  color: #fff;
+}
+
+/* Inputs */
+.glass-modal .mantine-Input-input {
+  background: var(--app-surface-light);
+  border: 1px solid var(--app-border-light);
+  color: #fff;
+}
+.glass-modal .mantine-Input-input::placeholder,
+.glass-modal .mantine-InputPlaceholder-placeholder {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}
+.glass-modal .mantine-Input-input:disabled,
+.glass-modal .mantine-Input-input[data-disabled] {
+  opacity: 0.55;
+}
+.glass-modal .mantine-Input-section {
+  color: var(--app-text-secondary);
+}
+.glass-modal .mantine-InputWrapper-label,
+.glass-modal .mantine-Checkbox-label {
+  color: var(--app-text-secondary);
+}
+.glass-modal .mantine-InputWrapper-required {
+  color: #ff8787;
+}
+
+/* Pills (members / tags) */
+.glass-modal .mantine-Pill-root {
+  background: var(--app-surface-light);
+  color: #fff;
+}
+.glass-modal .mantine-Pill-remove {
+  color: #fff;
+}
+
+/* Select / MultiSelect dropdowns (rendered in a portal, so scoped by classNames) */
+.glass-dropdown {
+  background: var(--app-surface-dark);
+  border: 1px solid var(--app-border-light);
+}
+.glass-option {
+  color: #fff;
+}
+.glass-option:hover,
+.glass-option[data-combobox-selected] {
+  background: var(--app-highlight);
+}
+
+/* Helper blocks */
+.glass-box {
+  background: var(--app-surface-darker);
+  border: 1px solid var(--app-border-light);
+  border-radius: 10px;
+}
+.glass-footer {
+  border-top: 1px solid var(--app-border-light);
+}
+.glass-sub {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}

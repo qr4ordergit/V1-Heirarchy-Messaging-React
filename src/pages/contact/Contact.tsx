@@ -5,7 +5,6 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   Checkbox,
   Group,
   Menu,
@@ -55,6 +54,7 @@ import {
 } from "../../api/contactApi";
 import { notifications } from "@mantine/notifications";
 import { useTranslation } from "../../store/language/language.store";
+import "./contact.css";
 
 export interface Contact {
   id: string;
@@ -86,19 +86,41 @@ export type ContactFormValues = Omit<Contact, "id" | "color"> & {
   passKey?: string;
 };
 
+type ActionType = "open" | "edit" | "delete" | "invite" | "leave";
+
+const getInitials = (name: string) =>
+  name
+    .split(" ")
+    .map((x) => x[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
 const Contact = () => {
   const setType = useConversationTypeStore((state) => state.setType);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(false);
   const [groups, setGroups] = useState<GroupItem[]>([]);
   const [groupsLoading, setGroupsLoading] = useState(false);
+  const [savingContact, setSavingContact] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState<GroupItem | null>(null);
   const [pendingInvite, setPendingInvite] = useState<InviteInformation | null>(
     null,
   );
   const [inviteActionLoading, setInviteActionLoading] = useState(false);
 
-  const [activeActionId, setActiveActionId] = useState<string | null>(null);
+  const [activeAction, setActiveAction] = useState<{
+    id: string;
+    type: ActionType;
+  } | null>(null);
+  const startAction = (id: string, type: ActionType) =>
+    setActiveAction({ id, type });
+  const endAction = () => setActiveAction(null);
+  // any action running on this row (dims the row / wait cursor)
+  const isBusy = (id: string) => activeAction?.id === id;
+  // THIS specific action running on this row (spinner on that one icon only)
+  const isLoading = (id: string, type: ActionType) =>
+    activeAction?.id === id && activeAction.type === type;
   const [creatingGroupLoading, setCreatingGroupLoading] = useState(false);
 
   const [activeTab, setActiveTab] = useState<string | null>("contacts");
@@ -170,7 +192,7 @@ const Contact = () => {
   };
 
   const handleShareGroup = async (group: GroupItem) => {
-    setActiveActionId(group._id);
+    startAction(group._id, "invite");
     try {
       let inviteUrl = group.invites?.[0]
         ? `${window.location.origin}/#/invites/${group.invites[0]}`
@@ -217,7 +239,7 @@ const Contact = () => {
         });
       }
     } finally {
-      setActiveActionId(null);
+      endAction();
     }
   };
 
@@ -228,10 +250,10 @@ const Contact = () => {
       )
     )
       return;
-    setActiveActionId(group._id);
+    startAction(group._id, "leave");
     const ok = await leaveGroupApi(group._id);
     if (ok) await fetchGroups();
-    setActiveActionId(null);
+    endAction();
   };
 
   const handleDeleteGroup = async (group: GroupItem) => {
@@ -241,10 +263,10 @@ const Contact = () => {
       )
     )
       return;
-    setActiveActionId(group._id);
+    startAction(group._id, "delete");
     const ok = await deleteGroupApi(group._id);
     if (ok) await fetchGroups();
-    setActiveActionId(null);
+    endAction();
   };
 
   const handleContactClick = async (contact: Contact) => {
@@ -259,9 +281,9 @@ const Contact = () => {
     const targetUserId = contact.id.split("#")[1];
     if (!targetUserId) return;
 
-    setActiveActionId(contact.id);
+    startAction(contact.id, "open");
     const res = await startConversationApi(targetUserId);
-    setActiveActionId(null);
+    endAction();
 
     if (res?.success && res.conversation_id) {
       setType("dm");
@@ -279,19 +301,19 @@ const Contact = () => {
     )
       return;
 
-    setActiveActionId(contact.id);
+    startAction(contact.id, "delete");
     const ok = await deleteContactApi(contactUserId, currentUsername);
     if (ok) await fetchContacts();
-    setActiveActionId(null);
+    endAction();
   };
 
   const handleEditContact = async (contact: Contact) => {
     const contactUserId = contact.username || contact.id.split("#")[1];
     if (!contactUserId) return;
 
-    setActiveActionId(contact.id);
+    startAction(contact.id, "edit");
     const fetched = await getContactDetailsApi(contactUserId);
-    setActiveActionId(null);
+    endAction();
 
     if (fetched) {
       setSelectedContact({
@@ -310,15 +332,20 @@ const Contact = () => {
     values: ContactFormValues,
     passNeeded: boolean,
   ) => {
-    const ok = await saveContactApi(
-      values,
-      passNeeded,
-      Boolean(selectedContact),
-      currentUsername,
-    );
-    if (ok) {
-      await fetchContacts();
-      setOpened(false);
+    setSavingContact(true);
+    try {
+      const ok = await saveContactApi(
+        values,
+        passNeeded,
+        Boolean(selectedContact),
+        currentUsername,
+      );
+      if (ok) {
+        await fetchContacts();
+        setOpened(false);
+      }
+    } finally {
+      setSavingContact(false);
     }
   };
 
@@ -351,29 +378,33 @@ const Contact = () => {
     ),
   );
 
+  const searchClassNames = {
+    input: "glass-search-input",
+    section: "glass-search-section",
+  };
+
   return (
     <div className="w-full h-full px-1">
-      <div className="flex flex-col md:flex-row h-full min-h-[calc(100vh-100px)] overflow-hidden bg-white">
+      <div className="flex flex-col md:flex-row h-full overflow-hidden gap-3">
         <div
-          className={`w-full md:w-7/12 bg-white ${isDetailActive ? "hidden md:block" : "block"}`}
+          className={`contact-panel w-full md:w-7/12 ${isDetailActive ? "hidden md:flex" : "flex"}`}
         >
-          <Stack p={{ base: "xs", sm: "md" }}>
+          <Stack className="contact-panel-inner" gap="xs">
             <Tabs
               value={activeTab}
               onChange={handleTabChange}
-              color="indigo"
-              variant="outline"
-              radius="md"
+              variant="unstyled"
+              classNames={{ list: "pill-list", tab: "pill-tab" }}
               className="w-full"
               styles={{
-                tab: { paddingInline: 8 },
+                tab: { paddingInline: 10 },
                 tabSection: { marginInline: 4 },
               }}
             >
-              <Tabs.List grow>
+              <Tabs.List>
                 <Tabs.Tab
                   value="contacts"
-                  leftSection={<IconUser size={16} />}
+                  leftSection={<IconUser size={14} />}
                   rightSection={
                     <ActionIcon
                       component="div"
@@ -381,20 +412,15 @@ const Contact = () => {
                       tabIndex={0}
                       size="xs"
                       variant="subtle"
-                      color="indigo"
+                      color="white"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedContact(null);
                         setOpened(true);
                       }}
                     >
-                      <IconPlus size={14} />
+                      <IconPlus size={12} />
                     </ActionIcon>
-                  }
-                  bg={
-                    activeTab === "contacts"
-                      ? "var(--mantine-color-blue-1)"
-                      : undefined
                   }
                 >
                   {translation("contact.tabContactList", "Contact List")}
@@ -402,7 +428,7 @@ const Contact = () => {
 
                 <Tabs.Tab
                   value="groups"
-                  leftSection={<IconUsersGroup size={16} />}
+                  leftSection={<IconUsersGroup size={14} />}
                   rightSection={
                     <ActionIcon
                       component="div"
@@ -410,20 +436,15 @@ const Contact = () => {
                       tabIndex={0}
                       size="xs"
                       variant="subtle"
-                      color="indigo"
+                      color="white"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveTab("contacts");
                         setIsCreatingGroup(true);
                       }}
                     >
-                      <IconPlus size={14} />
+                      <IconPlus size={12} />
                     </ActionIcon>
-                  }
-                  bg={
-                    activeTab === "groups"
-                      ? "var(--mantine-color-blue-1)"
-                      : undefined
                   }
                 >
                   {translation("contact.tabGroupList", "Group List")}
@@ -436,7 +457,7 @@ const Contact = () => {
                 <Stack gap="xs">
                   {isCreatingGroup && (
                     <Group justify="space-between">
-                      <Text size="xs" fw={600} c="indigo">
+                      <Text size="xs" fw={600} c="white">
                         {translation(
                           "contact.txtSelectMembersGroup",
                           "Select members for group",
@@ -460,7 +481,7 @@ const Contact = () => {
                         </Button>
                         <ActionIcon
                           variant="subtle"
-                          color="gray"
+                          color="white"
                           size="sm"
                           onClick={() => {
                             setIsCreatingGroup(false);
@@ -474,7 +495,7 @@ const Contact = () => {
                   )}
 
                   {isCreatingGroup && selectedGroupContacts.length > 0 && (
-                    <div className="flex flex-wrap gap-1 p-2 bg-gray-50 rounded-md border border-gray-200 max-h-24 overflow-y-auto">
+                    <div className="selected-members flex flex-wrap gap-1 p-2 max-h-24 overflow-y-auto">
                       {selectedGroupContacts.map((c) => (
                         <Pill
                           key={c.id}
@@ -484,7 +505,6 @@ const Contact = () => {
                               prev.filter((item) => item.id !== c.id),
                             )
                           }
-                          color="indigo"
                         >
                           {c.name}
                         </Pill>
@@ -494,8 +514,9 @@ const Contact = () => {
 
                   <TextInput
                     radius="md"
-                    size="md"
-                    leftSection={<IconSearch size={18} />}
+                    size="sm"
+                    classNames={searchClassNames}
+                    leftSection={<IconSearch size={16} />}
                     placeholder={translation(
                       "contact.placeholderSearchContact",
                       "Search contacts",
@@ -507,18 +528,9 @@ const Contact = () => {
                   />
                 </Stack>
 
-                <Card
-                  withBorder
-                  radius="md"
-                  p={0}
-                  style={{
-                    height: "calc(100vh - 220px)",
-                    overflowY: "auto",
-                    width: "100%",
-                  }}
-                >
+                <div className="chat-list">
                   {loading ? (
-                    <Text ta="center" py={60} c="dimmed">
+                    <Text className="chat-empty">
                       {translation(
                         "contact.txtLoadingContacts",
                         "Loading contacts...",
@@ -529,18 +541,15 @@ const Contact = () => {
                       <Group
                         key={contact.id}
                         justify="space-between"
-                        px="md"
-                        py="sm"
+                        wrap="nowrap"
+                        className="chat-card"
                         style={{
-                          borderBottom: "1px solid #ececec",
-                          cursor:
-                            activeActionId === contact.id ? "wait" : "pointer",
-                          opacity: activeActionId === contact.id ? 0.6 : 1,
+                          cursor: isBusy(contact.id) ? "wait" : "pointer",
+                          opacity: isBusy(contact.id) ? 0.6 : 1,
                         }}
-                        className="contact-row hover:bg-gray-50"
                         onClick={() => handleContactClick(contact)}
                       >
-                        <Group gap="md">
+                        <Group gap="md" wrap="nowrap">
                           {isCreatingGroup && (
                             <Checkbox
                               checked={selectedGroupContacts.some(
@@ -565,25 +574,17 @@ const Contact = () => {
                                 ? contact.profile_picture
                                 : null
                             }
-                            color={contact.color || "indigo"}
-                            radius="xl"
-                            size={42}
+                            radius="md"
+                            size={44}
                           >
-                            {contact.name
-                              ? contact.name
-                                  .split(" ")
-                                  .map((x) => x[0])
-                                  .join("")
-                                  .slice(0, 2)
-                                  .toUpperCase()
-                              : "U"}
+                            {contact.name ? getInitials(contact.name) : "U"}
                           </Avatar>
 
                           <div>
                             <Text fw={700} size="sm">
                               {contact.name}
                             </Text>
-                            <Text size="xs" c="dimmed">
+                            <Text size="xs" className="chat-card-sub">
                               {contact.username ? `@${contact.username}` : ""}
                             </Text>
                           </div>
@@ -591,7 +592,7 @@ const Contact = () => {
 
                         {!isCreatingGroup && (
                           <>
-                            <Group gap="xs" visibleFrom="sm">
+                            <Group gap="xs" visibleFrom="sm" wrap="nowrap">
                               <Tooltip
                                 label={translation(
                                   "contact.tooltipEditContact",
@@ -601,9 +602,10 @@ const Contact = () => {
                               >
                                 <ActionIcon
                                   variant="subtle"
+                                  color="white"
                                   size="md"
                                   radius="md"
-                                  loading={activeActionId === contact.id}
+                                  loading={isLoading(contact.id, "edit")}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleEditContact(contact);
@@ -622,10 +624,10 @@ const Contact = () => {
                               >
                                 <ActionIcon
                                   variant="subtle"
-                                  color="red"
+                                  color="red.3"
                                   size="md"
                                   radius="md"
-                                  loading={activeActionId === contact.id}
+                                  loading={isLoading(contact.id, "delete")}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleDeleteContact(contact);
@@ -645,7 +647,7 @@ const Contact = () => {
                               <Menu.Target>
                                 <ActionIcon
                                   variant="subtle"
-                                  color="gray"
+                                  color="white"
                                   size="md"
                                   radius="md"
                                   hiddenFrom="sm"
@@ -677,14 +679,14 @@ const Contact = () => {
                       </Group>
                     ))
                   ) : (
-                    <Text ta="center" py={60} c="dimmed">
+                    <Text className="chat-empty">
                       {translation(
                         "contact.txtNoContactsFound",
                         "No contacts found",
                       )}
                     </Text>
                   )}
-                </Card>
+                </div>
               </>
             )}
 
@@ -692,8 +694,9 @@ const Contact = () => {
               <>
                 <TextInput
                   radius="md"
-                  size="md"
-                  leftSection={<IconSearch size={18} />}
+                  size="sm"
+                  classNames={searchClassNames}
+                  leftSection={<IconSearch size={16} />}
                   placeholder={translation(
                     "contact.placeholderSearchGroup",
                     "Search groups",
@@ -705,20 +708,15 @@ const Contact = () => {
                 />
 
                 {pendingInvite?.resource_information && (
-                  <Paper
-                    withBorder
-                    p="xs"
-                    radius="md"
-                    className="border-indigo-200 bg-indigo-50/50"
-                  >
+                  <Paper p="xs" radius="md" className="invite-card">
                     <Group justify="space-between" wrap="nowrap">
                       <Group gap="sm" wrap="nowrap">
-                        <Avatar color="indigo" radius="xl" size={38}>
+                        <Avatar color="indigo" radius="md" size={38}>
                           <IconMailCheck size={20} />
                         </Avatar>
                         <div>
                           <Group gap={6} align="center">
-                            <Text size="sm" fw={700}>
+                            <Text size="sm" fw={700} c="white">
                               {pendingInvite.resource_information.name ||
                                 (pendingInvite.resource_information as any)
                                   .group_name}
@@ -727,7 +725,7 @@ const Contact = () => {
                               {translation("contact.txtInviteBadge", "Invite")}
                             </Badge>
                           </Group>
-                          <Text size="xs" c="dimmed">
+                          <Text size="xs" c="var(--app-text-secondary)">
                             {translation(
                               "contact.txtInvitedToJoin",
                               "You were invited to join this group",
@@ -779,18 +777,9 @@ const Contact = () => {
                   </Paper>
                 )}
 
-                <Card
-                  withBorder
-                  radius="md"
-                  p={0}
-                  style={{
-                    height: "calc(100vh - 220px)",
-                    overflowY: "auto",
-                    width: "100%",
-                  }}
-                >
+                <div className="chat-list">
                   {groupsLoading ? (
-                    <Text ta="center" py={60} c="dimmed">
+                    <Text className="chat-empty">
                       {translation(
                         "contact.txtLoadingGroups",
                         "Loading groups...",
@@ -807,40 +796,31 @@ const Contact = () => {
                         <Group
                           key={group._id}
                           justify="space-between"
-                          px="md"
-                          py="sm"
+                          wrap="nowrap"
+                          className="chat-card"
                           style={{
-                            borderBottom: "1px solid #ececec",
-                            cursor:
-                              activeActionId === group._id ? "wait" : "pointer",
-                            opacity: activeActionId === group._id ? 0.6 : 1,
+                            cursor: isBusy(group._id) ? "wait" : "pointer",
+                            opacity: isBusy(group._id) ? 0.6 : 1,
                           }}
-                          className="group-row hover:bg-gray-50"
                           onClick={() => {
                             setType("groups");
                             navigate(`/chats/${encodeURIComponent(group._id)}`);
                           }}
                         >
-                          <Group gap="md">
+                          <Group gap="md" wrap="nowrap">
                             <Avatar
                               src={group.profile_url || null}
-                              color="blue"
-                              radius="xl"
-                              size={42}
+                              radius="md"
+                              size={44}
                             >
-                              {group.group_name
-                                .split(" ")
-                                .map((x) => x[0])
-                                .join("")
-                                .slice(0, 2)
-                                .toUpperCase()}
+                              {getInitials(group.group_name)}
                             </Avatar>
 
                             <div>
                               <Text fw={700} size="sm">
                                 {group.group_name}
                               </Text>
-                              <Text size="xs" c="dimmed">
+                              <Text size="xs" className="chat-card-sub">
                                 {group.member_count}{" "}
                                 {group.member_count === 1
                                   ? translation("contact.txtMember", "member")
@@ -852,7 +832,7 @@ const Contact = () => {
                             </div>
                           </Group>
 
-                          <Group gap="xs" visibleFrom="sm">
+                          <Group gap="xs" visibleFrom="sm" wrap="nowrap">
                             {isAdmin && (
                               <Tooltip
                                 label={translation(
@@ -863,6 +843,7 @@ const Contact = () => {
                               >
                                 <ActionIcon
                                   variant="subtle"
+                                  color="white"
                                   size="md"
                                   radius="md"
                                   onClick={(e) => {
@@ -886,10 +867,10 @@ const Contact = () => {
                               >
                                 <ActionIcon
                                   variant="subtle"
-                                  color="red"
+                                  color="red.3"
                                   size="md"
                                   radius="md"
-                                  loading={activeActionId === group._id}
+                                  loading={isLoading(group._id, "delete")}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleDeleteGroup(group);
@@ -910,10 +891,10 @@ const Contact = () => {
                               >
                                 <ActionIcon
                                   variant="subtle"
-                                  color="blue"
+                                  color="blue.3"
                                   size="md"
                                   radius="md"
-                                  loading={activeActionId === group._id}
+                                  loading={isLoading(group._id, "invite")}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleShareGroup(group);
@@ -933,10 +914,10 @@ const Contact = () => {
                             >
                               <ActionIcon
                                 variant="subtle"
-                                color="orange"
+                                color="orange.3"
                                 size="md"
                                 radius="md"
-                                loading={activeActionId === group._id}
+                                loading={isLoading(group._id, "leave")}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleLeaveGroup(group);
@@ -956,7 +937,7 @@ const Contact = () => {
                             <Menu.Target>
                               <ActionIcon
                                 variant="subtle"
-                                color="gray"
+                                color="white"
                                 size="md"
                                 radius="md"
                                 hiddenFrom="sm"
@@ -1021,14 +1002,14 @@ const Contact = () => {
                       );
                     })
                   ) : (
-                    <Text ta="center" py={60} c="dimmed">
+                    <Text className="chat-empty">
                       {translation(
                         "contact.txtNoGroupsFound",
                         "No groups found",
                       )}
                     </Text>
                   )}
-                </Card>
+                </div>
               </>
             )}
           </Stack>
@@ -1045,6 +1026,7 @@ const Contact = () => {
         opened={opened}
         onClose={() => setOpened(false)}
         contact={selectedContact}
+        loading={savingContact}
         onSave={handleSaveContact}
       />
 

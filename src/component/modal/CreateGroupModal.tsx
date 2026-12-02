@@ -38,6 +38,7 @@ import {
 } from "../../api/createGroupModalApi";
 import { useTranslation } from "../../store/language/language.store";
 import { useAuthStore } from "../../store/auth/auth.store";
+import "../../pages/contact/contact.css";
 
 interface CreateGroupModalProps {
   opened: boolean;
@@ -48,6 +49,19 @@ interface CreateGroupModalProps {
   onGroupUpdated?: () => void;
   loading?: boolean;
 }
+
+const glassModal = {
+  content: "glass-modal",
+  header: "glass-modal-header",
+  title: "glass-modal-title",
+  close: "glass-modal-close",
+};
+
+// Select / MultiSelect dropdowns render in a portal, so they get their own classes
+const glassSelect = { dropdown: "glass-dropdown", option: "glass-option" };
+
+const toast = (message: string, color: string) =>
+  notifications.show({ title: "", message, color });
 
 const getUserId = (c: Contact) =>
   c.username || (c.id.includes("#") ? c.id.split("#")[1] : c.id);
@@ -219,29 +233,32 @@ const CreateGroupModal = ({
     }
   };
 
+  const closeTagForm = () => {
+    setIsAddingTag(false);
+    setNewTagName("");
+  };
+
   const handleAddTag = async () => {
     const trimmed = newTagName.trim();
     if (!trimmed) {
-      notifications.show({
-        title: "",
-        message: translation(
+      toast(
+        translation(
           "contact.notificationEnterTagName",
           "Please enter a tag name.",
         ),
-        color: "red",
-      });
+        "red",
+      );
       return;
     }
 
     if (groupTags.includes(trimmed)) {
-      notifications.show({
-        title: "",
-        message: translation(
+      toast(
+        translation(
           "contact.notificationTagAlreadyExists",
           "This tag is already added.",
         ),
-        color: "yellow",
-      });
+        "yellow",
+      );
       return;
     }
 
@@ -253,8 +270,7 @@ const CreateGroupModal = ({
 
     if (ok) {
       setGroupTags((prev) => [...prev, trimmed]);
-      setNewTagName("");
-      setIsAddingTag(false);
+      closeTagForm();
     }
   };
 
@@ -287,14 +303,13 @@ const CreateGroupModal = ({
 
       if (groupName.trim() !== (initialGroup.group_name || "").trim()) {
         if (!groupName.trim()) {
-          notifications.show({
-            title: "",
-            message: translation(
+          toast(
+            translation(
               "contact.notificationGroupNameNotEmpty",
               "Group name cannot be empty.",
             ),
-            color: "red",
-          });
+            "red",
+          );
           return;
         }
         payload.group_name = groupName.trim();
@@ -327,26 +342,24 @@ const CreateGroupModal = ({
     }
 
     if (!groupName.trim()) {
-      notifications.show({
-        title: "",
-        message: translation(
+      toast(
+        translation(
           "contact.notificationEnterGroupName",
           "Please enter a group name.",
         ),
-        color: "red",
-      });
+        "red",
+      );
       return;
     }
 
     if (members.length === 0) {
-      notifications.show({
-        title: "",
-        message: translation(
+      toast(
+        translation(
           "contact.notificationAtleastOneMember",
           "At least one member is required.",
         ),
-        color: "red",
-      });
+        "red",
+      );
       return;
     }
 
@@ -396,6 +409,7 @@ const CreateGroupModal = ({
     <Modal
       opened={opened}
       onClose={onClose}
+      classNames={glassModal}
       centered
       radius="lg"
       size="md"
@@ -468,11 +482,11 @@ const CreateGroupModal = ({
             />
 
             <div>
-              <Text size="xs" fw={500} mb={2}>
+              <Text size="xs" fw={500} mb={2} className="glass-sub">
                 {translation("contact.txtGroupMembers", "Group Members")} (
                 {members.length})
               </Text>
-              <div className="flex flex-wrap gap-1.5 p-2 bg-gray-50 rounded-lg border border-gray-200 max-h-24 overflow-y-auto">
+              <div className="glass-box flex flex-wrap gap-1.5 p-2 max-h-24 overflow-y-auto">
                 {members.length > 0 ? (
                   members.map((member) => (
                     <Pill
@@ -480,7 +494,6 @@ const CreateGroupModal = ({
                       withRemoveButton
                       onRemove={() => handleRemoveMember(member.id)}
                       size="sm"
-                      color="indigo"
                       disabled={isBusy}
                     >
                       <Group gap={4} wrap="nowrap">
@@ -494,7 +507,7 @@ const CreateGroupModal = ({
                     </Pill>
                   ))
                 ) : (
-                  <Text size="xs" c="dimmed">
+                  <Text size="xs" className="glass-sub">
                     {translation(
                       "contact.txtNoMembersSelected",
                       "No members selected",
@@ -520,6 +533,7 @@ const CreateGroupModal = ({
                 onChange={handleAddNewMembers}
                 disabled={isBusy}
                 leftSection={<IconUserPlus size={16} />}
+                classNames={glassSelect}
                 comboboxProps={{ withinPortal: true }}
               />
             )}
@@ -535,6 +549,7 @@ const CreateGroupModal = ({
               value={admins}
               onChange={handleAdminChange}
               disabled={isBusy}
+              classNames={glassSelect}
               comboboxProps={{ withinPortal: true }}
             />
 
@@ -554,6 +569,7 @@ const CreateGroupModal = ({
                 onChange={(val) => val && handleOwnershipTransfer(val)}
                 disabled={isBusy}
                 leftSection={<IconUserShield size={16} />}
+                classNames={glassSelect}
                 comboboxProps={{ withinPortal: true }}
               />
             )}
@@ -562,8 +578,8 @@ const CreateGroupModal = ({
               <div>
                 <Group justify="space-between" align="center" mb={4}>
                   <Group gap={4}>
-                    <IconTag size={15} className="text-indigo-600" />
-                    <Text size="xs" fw={500}>
+                    <IconTag size={15} />
+                    <Text size="xs" fw={500} className="glass-sub">
                       {translation("contact.txtGroupTags", "Group Tags")} (
                       {groupTags.length})
                     </Text>
@@ -578,7 +594,7 @@ const CreateGroupModal = ({
                       <ActionIcon
                         size="xs"
                         variant="light"
-                        color="indigo"
+                        color="white"
                         onClick={() => setIsAddingTag(true)}
                       >
                         <IconPlus size={13} />
@@ -588,7 +604,7 @@ const CreateGroupModal = ({
                 </Group>
 
                 {isAddingTag && (
-                  <div className="flex items-center gap-1.5 p-1.5 mb-2 bg-indigo-50/50 rounded-lg border border-indigo-200">
+                  <div className="glass-box flex items-center gap-1.5 p-1.5 mb-2">
                     <TextInput
                       placeholder={translation(
                         "contact.placeholderEnterTagName",
@@ -605,8 +621,7 @@ const CreateGroupModal = ({
                           e.preventDefault();
                           handleAddTag();
                         } else if (e.key === "Escape") {
-                          setIsAddingTag(false);
-                          setNewTagName("");
+                          closeTagForm();
                         }
                       }}
                     />
@@ -621,22 +636,19 @@ const CreateGroupModal = ({
                     <ActionIcon
                       size="sm"
                       variant="subtle"
-                      color="gray"
-                      onClick={() => {
-                        setIsAddingTag(false);
-                        setNewTagName("");
-                      }}
+                      color="white"
+                      onClick={closeTagForm}
                     >
                       <IconX size={14} />
                     </ActionIcon>
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-1.5 p-2 bg-gray-50 rounded-lg border border-gray-200 min-h-10.5 max-h-24 overflow-y-auto">
+                <div className="glass-box flex flex-wrap gap-1.5 p-2 min-h-10.5 max-h-24 overflow-y-auto">
                   {loadingTags ? (
                     <Group gap={6} align="center" px="xs" py={2}>
-                      <Loader size="xs" color="indigo" />
-                      <Text size="xs" c="dimmed">
+                      <Loader size="xs" color="white" />
+                      <Text size="xs" className="glass-sub">
                         {translation(
                           "contact.txtLoadingTags",
                           "Loading tags...",
@@ -650,11 +662,10 @@ const CreateGroupModal = ({
                         withRemoveButton
                         onRemove={() => handleRemoveTag(tag)}
                         size="sm"
-                        color="indigo"
                         disabled={deletingTag === tag || isBusy}
                       >
                         <Group gap={4} wrap="nowrap">
-                          <IconTag size={12} className="text-indigo-500" />
+                          <IconTag size={12} />
                           <Text size="xs" fw={500}>
                             {tag}
                           </Text>
@@ -662,7 +673,7 @@ const CreateGroupModal = ({
                       </Pill>
                     ))
                   ) : (
-                    <Text size="xs" c="dimmed" px="xs" py={2}>
+                    <Text size="xs" px="xs" py={2} className="glass-sub">
                       {translation(
                         "contact.txtNoTagsAssigned",
                         "No tags assigned to this group",
@@ -685,7 +696,7 @@ const CreateGroupModal = ({
           </Stack>
         </div>
 
-        <div className="pt-3 mt-2 border-t border-gray-100 bg-white">
+        <div className="glass-footer pt-3 mt-2">
           <Button
             fullWidth
             color="indigo"
