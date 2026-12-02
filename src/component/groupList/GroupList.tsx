@@ -195,6 +195,7 @@ const GroupList = () => {
           <IconRefresh size={15} />
         </ActionIcon>
         <Modal
+        className="custom-modal"
           opened={leaveOpened}
           onClose={() => {
             setLeaveOpened(false);
@@ -213,7 +214,7 @@ const GroupList = () => {
 
           <Group justify="flex-end" mt="lg">
             <Button
-              color="red"
+              color="var(--app-surface-glass)"
               size="compact-xs"
               loading={loading}
               onClick={() => {

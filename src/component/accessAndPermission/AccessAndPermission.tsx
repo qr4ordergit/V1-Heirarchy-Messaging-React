@@ -652,6 +652,7 @@ export default function AccessAndPermission({
       </Flex>
 
       <Modal
+      className="custom-modal"
         centered
         opened={openedShareKeyringCategory}
         onClose={() => {
@@ -702,10 +703,12 @@ export default function AccessAndPermission({
                 )}
               >
                 <ActionIcon
-                  variant="subtle"
+                  variant="transparent"
                   size="md"
                   style={{ flexShrink: 0 }}
                   onClick={handleSelectAll}
+                  c={"white"}
+                  bg={"transparent"}
                 >
                   <IconChecks size={16} />
                 </ActionIcon>
@@ -717,6 +720,7 @@ export default function AccessAndPermission({
                 onClick={saveSharedKeyringCategories}
                 disabled={sharedKCLoading.update}
                 loading={sharedKCLoading.update}
+                color="var(--app-surface-glass)"
               >
                 {translation(
                   "manage_access_permissions_modal.btn_save_changes",

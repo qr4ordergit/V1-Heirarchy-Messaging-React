@@ -90,7 +90,56 @@ body {
   background-color: black;
 }
 
-.custom-modal .mantine-CloseButton-root{
+.custom-modal .mantine-Modal-header .mantine-CloseButton-root{
   color: white;
   background-color: black;
+}
+
+.custom-modal .mantine-MultiSelect-input{
+  background-color: var(--app-surface-light);
+  border: none;
+}
+
+.custom-modal .mantine-MultiSelect-inputField::placeholder{
+  color: white;
+}
+
+.custom-modal .mantine-MultiSelect-section .mantine-InputClearButton-root{
+background-color: transparent !important;
+color: white;
+}
+
+.custom-modal .mantine-MultiSelect-section svg{
+background-color: transparent !important;
+color: white;
+}
+
+.custom-modal .mantine-Select-input{
+  background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Select-input::placeholder{
+  color: white !important;
+}
+
+.custom-modal .mantine-Select-section svg{
+  color: white;
+}
+
+.custom-modal .mantine-PinInput-input{
+   background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Input-input{
+   background-color: var(--app-surface-light);
+  border: none;
+  color: white !important;
+}
+
+.custom-modal .mantine-Input-input::placeholder{
+  color: white !important;
 }
