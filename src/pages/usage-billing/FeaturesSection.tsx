@@ -46,14 +46,20 @@ export default function FeaturesSection({
   const { translation } = useTranslation();
 
   const renderTable = (rows: FeatureRowRendered[], showLockBanner = false) => (
-    <Paper withBorder radius="md" p={0} style={{ overflow: "hidden" }}>
+    <Paper
+      withBorder
+      radius="md"
+      p={0}
+      className="billing-box"
+      style={{ overflow: "hidden" }}
+    >
       <Table
         striped
         highlightOnHover
         withTableBorder={false}
         verticalSpacing="sm"
       >
-        <Table.Thead bg="gray.0">
+        <Table.Thead>
           {!showLockBanner && (
             <Table.Tr>
               <Table.Th style={{ width: "65%" }}>
@@ -115,7 +121,7 @@ export default function FeaturesSection({
                         row.feature,
                       )}%20for%20my%20Hub.`}
                       variant="light"
-                      color="gray"
+                      color="white"
                       size="compact-xs"
                       radius="xl"
                       leftSection={<IconMail size={13} />}
@@ -138,7 +144,7 @@ export default function FeaturesSection({
                           ),
                         )
                           ? "dimmed"
-                          : "dark"
+                          : "white"
                       }
                     >
                       {row.usage}
@@ -152,7 +158,7 @@ export default function FeaturesSection({
       </Table>
 
       {showLockBanner && !isPaid && (
-        <Paper p="md" bg="blue.0" style={{ borderTop: "1px solid #d0ebff" }}>
+        <Paper p="md" radius={0} className="billing-upgrade-banner">
           <Group justify="flex-end">
             <Button
               size="sm"
@@ -214,7 +220,7 @@ export default function FeaturesSection({
           <Stack gap="xl">
             <Stack gap="xs">{renderTable(freeFeatures)}</Stack>
             <Stack gap="xs">
-              <Text fw={700} size="sm" c="red.7" tt="uppercase">
+              <Text fw={700} size="sm" c="red.3" tt="uppercase">
                 {translation(
                   "account_billing.txtPaidFeaturesNotice",
                   "Paid Features — Unlock by switching to Paid Membership",

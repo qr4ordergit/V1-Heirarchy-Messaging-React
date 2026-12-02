@@ -227,7 +227,9 @@ const appendPeriodParam = (baseEndpoint: string, period?: string): string => {
   return `${baseEndpoint}${separator}period=${encodeURIComponent(period)}`;
 };
 
-export const getEstimateApi = async (): Promise<{
+export const getEstimateApi = async (
+  period?: string,
+): Promise<{
   estimate: EstimateData | null;
   invoiceGenerated: boolean;
   period?: string;
@@ -237,7 +239,7 @@ export const getEstimateApi = async (): Promise<{
     const rawEndpoint = withTargetUser(
       API_ENDPOINTS.ESTIMATE || "/api/estimate",
     );
-    const endpoint = appendPeriodParam(rawEndpoint);
+    const endpoint = appendPeriodParam(rawEndpoint, period);
     const response = await api.get(endpoint);
     const data = response.data;
 

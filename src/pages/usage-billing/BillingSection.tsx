@@ -49,6 +49,11 @@ const formatPeriodMonth = (periodStr: string, lang = "en") => {
   return periodStr;
 };
 
+const getCurrentPeriod = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+};
+
 interface Props {
   curtLang: string;
 
@@ -73,9 +78,9 @@ interface Props {
   onPeriodChange: (val: string | null) => void;
   totalEstimatedCost: number;
   isInvoiceGenerated: boolean;
+  selectedPeriodHasInvoice: boolean;
 }
 
-/** Accordion section 2: Billing & Invoices */
 export default function BillingSection({
   curtLang,
   pendingInvoices,
@@ -94,10 +99,16 @@ export default function BillingSection({
   onPeriodChange,
   totalEstimatedCost,
   isInvoiceGenerated,
+  selectedPeriodHasInvoice,
 }: Props) {
   const { translation } = useTranslation();
 
   const hasMultiplePeriods = periodSelectOptions.length > 1;
+
+  const showPeriodDownload =
+    Boolean(selectedPeriod) &&
+    selectedPeriod < getCurrentPeriod() &&
+    !selectedPeriodHasInvoice;
 
   return (
     <Accordion.Item value="billing">
@@ -126,21 +137,15 @@ export default function BillingSection({
 
       <Accordion.Panel>
         <Stack gap="lg">
-          {/* PENDING INVOICES ACCORDION */}
+          {/* OUTSTANDING INVOICES */}
           {pendingInvoices.length > 0 && (
-            <Paper
-              withBorder
-              radius="md"
-              p="md"
-              bg="red.0"
-              style={{ borderColor: "var(--mantine-color-red-3)" }}
-            >
+            <Paper withBorder radius="md" p="md" className="billing-alert">
               <Group justify="space-between" align="center" mb="xs">
                 <Group gap="xs">
                   <ThemeIcon color="red" variant="light" radius="xl" size={26}>
                     <IconAlertCircle size={16} />
                   </ThemeIcon>
-                  <Text fw={700} size="sm" c="red.9">
+                  <Text fw={700} size="sm" c="red.2">
                     {translation(
                       "account_billing.titlePendingBills",
                       "Outstanding Invoices",
@@ -167,16 +172,13 @@ export default function BillingSection({
                   const isPdfLoading = Boolean(loadingPdfPeriods[inv.period]);
 
                   return (
-                    <Accordion.Item
-                      key={inv.invoice_id}
-                      value={inv.invoice_id}
-                      style={{ backgroundColor: "#ffffff" }}
-                    >
+                    <Accordion.Item key={inv.invoice_id} value={inv.invoice_id}>
                       <Accordion.Control>
                         <Group
                           justify="space-between"
                           align="center"
-                          wrap="nowrap"
+                          wrap="wrap"
+                          gap="xs"
                           w="100%"
                           pr="xs"
                         >
@@ -202,10 +204,10 @@ export default function BillingSection({
 
                           <Group
                             gap="sm"
-                            wrap="nowrap"
+                            wrap="wrap"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <Text fw={700} size="sm" c="red.8">
+                            <Text fw={700} size="sm" c="red.3">
                               ${outstanding}
                             </Text>
 
@@ -218,7 +220,7 @@ export default function BillingSection({
                             >
                               <ActionIcon
                                 variant="light"
-                                color="indigo"
+                                color="white"
                                 size="md"
                                 radius="md"
                                 loading={downloadingPeriod === inv.period}
@@ -252,9 +254,13 @@ export default function BillingSection({
                       <Accordion.Panel>
                         <Divider mb="sm" />
                         <Stack gap="sm">
-                          {/* Totals Summary */}
                           <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="xs">
-                            <Paper p="xs" radius="md" bg="gray.0" withBorder>
+                            <Paper
+                              p="xs"
+                              radius="md"
+                              withBorder
+                              className="billing-box"
+                            >
                               <Text size="xs" c="dimmed">
                                 {translation(
                                   "account_billing.lblChatAccountsCost",
@@ -269,7 +275,12 @@ export default function BillingSection({
                               </Text>
                             </Paper>
 
-                            <Paper p="xs" radius="md" bg="gray.0" withBorder>
+                            <Paper
+                              p="xs"
+                              radius="md"
+                              withBorder
+                              className="billing-box"
+                            >
                               <Text size="xs" c="dimmed">
                                 {translation(
                                   "account_billing.lblStorageCost",
@@ -284,7 +295,12 @@ export default function BillingSection({
                               </Text>
                             </Paper>
 
-                            <Paper p="xs" radius="md" bg="gray.0" withBorder>
+                            <Paper
+                              p="xs"
+                              radius="md"
+                              withBorder
+                              className="billing-box"
+                            >
                               <Text size="xs" c="dimmed">
                                 {translation(
                                   "account_billing.lblDaysAccrued",
@@ -300,26 +316,28 @@ export default function BillingSection({
                             <Paper
                               p="xs"
                               radius="md"
-                              bg="red.0"
                               withBorder
-                              style={{
-                                borderColor: "var(--mantine-color-red-2)",
-                              }}
+                              className="billing-alert-sm"
                             >
-                              <Text size="xs" c="red.8" fw={600}>
+                              <Text size="xs" c="red.2" fw={600}>
                                 {translation(
                                   "account_billing.lblTotalOutstanding",
                                   "Outstanding",
                                 )}
                               </Text>
-                              <Text fw={800} size="sm" c="red.9">
+                              <Text fw={800} size="sm" c="red.3">
                                 ${outstanding}
                               </Text>
                             </Paper>
                           </SimpleGrid>
 
-                          {/* PDF Preview Container */}
-                          <Paper withBorder radius="md" p="xs" bg="white">
+                          {/* PDF preview */}
+                          <Paper
+                            withBorder
+                            radius="md"
+                            p="xs"
+                            className="billing-box"
+                          >
                             <Group
                               justify="space-between"
                               align="center"
@@ -350,7 +368,7 @@ export default function BillingSection({
                                   rel="noopener noreferrer"
                                   variant="subtle"
                                   size="compact-xs"
-                                  color="indigo"
+                                  color="white"
                                   rightSection={<IconExternalLink size={12} />}
                                 >
                                   {translation(
@@ -362,19 +380,8 @@ export default function BillingSection({
                             </Group>
 
                             {isPdfLoading ? (
-                              <div
-                                style={{
-                                  height: 480,
-                                  display: "flex",
-                                  flexDirection: "column",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  gap: 8,
-                                  backgroundColor: "#f8f9fa",
-                                  borderRadius: 8,
-                                }}
-                              >
-                                <Loader size="sm" color="indigo" />
+                              <div className="billing-pdf-state">
+                                <Loader size="sm" color="white" />
                                 <Text size="xs" c="dimmed">
                                   {translation(
                                     "account_billing.loadingInvoicePdf",
@@ -383,15 +390,7 @@ export default function BillingSection({
                                 </Text>
                               </div>
                             ) : currentInvoicePdfUrl ? (
-                              <div
-                                style={{
-                                  width: "100%",
-                                  height: "550px",
-                                  borderRadius: 8,
-                                  overflow: "hidden",
-                                  border: "1px solid #e9ecef",
-                                }}
-                              >
+                              <div className="billing-pdf-frame">
                                 <iframe
                                   src={currentInvoicePdfUrl}
                                   title={`Invoice-${inv.period}`}
@@ -401,12 +400,7 @@ export default function BillingSection({
                                 />
                               </div>
                             ) : (
-                              <Paper
-                                p="xl"
-                                radius="md"
-                                bg="gray.0"
-                                style={{ textAlign: "center" }}
-                              >
+                              <div className="billing-pdf-state">
                                 <Text size="xs" c="dimmed">
                                   {translation(
                                     "account_billing.txtPdfNotAvailable",
@@ -416,8 +410,7 @@ export default function BillingSection({
                                 <Button
                                   size="xs"
                                   variant="light"
-                                  color="indigo"
-                                  mt="xs"
+                                  color="white"
                                   leftSection={<IconDownload size={14} />}
                                   onClick={(e) =>
                                     onDownloadInvoice(e, inv.period)
@@ -428,7 +421,7 @@ export default function BillingSection({
                                     "Download Invoice PDF",
                                   )}
                                 </Button>
-                              </Paper>
+                              </div>
                             )}
                           </Paper>
                         </Stack>
@@ -440,73 +433,50 @@ export default function BillingSection({
             </Paper>
           )}
 
-          {/* Daily Utility Breakdown & Current Cycle */}
-          {/* Daily Utility Breakdown */}
-          <div style={{ gridColumn: "span 2" }}>
-            <Paper
-              withBorder
-              radius="md"
-              p="md"
-              bg="white"
-              style={{ position: "relative" }}
-            >
-              {loadingPeriod && (
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    backgroundColor: "rgba(255, 255, 255, 0.7)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    zIndex: 2,
-                    borderRadius: "inherit",
-                  }}
-                >
-                  <Loader size="sm" color="indigo" />
-                </div>
-              )}
+          {/* DAILY UTILITY BREAKDOWN */}
+          <Paper withBorder radius="md" p="md" style={{ position: "relative" }}>
+            {loadingPeriod && (
+              <div className="billing-overlay">
+                <Loader size="sm" color="white" />
+              </div>
+            )}
 
-              <Group
-                justify="space-between"
-                align="center"
-                mb="sm"
-                wrap="nowrap"
-              >
-                <Title order={5}>
+            {/* Title + billing cycle controls (wrap on mobile) */}
+            <Group justify="space-between" align="center" mb="sm" gap="sm">
+              <Title order={5}>
+                {translation(
+                  "account_billing.titleDailyBreakdown",
+                  "Daily Utility Breakdown",
+                )}
+              </Title>
+
+              <Group gap="xs" wrap="wrap">
+                <Text
+                  fw={600}
+                  size="xs"
+                  c="dimmed"
+                  tt="uppercase"
+                  visibleFrom="sm"
+                >
                   {translation(
-                    "account_billing.titleDailyBreakdown",
-                    "Daily Utility Breakdown",
+                    "account_billing.lblBillingCycle",
+                    "Billing Cycle",
                   )}
-                </Title>
+                </Text>
 
-                <Group
-                  justify="space-between"
-                  align="center"
-                  mb="sm"
-                  wrap="nowrap"
-                >
-                  <Text fw={600} size="xs" c="dimmed" tt="uppercase">
-                    {translation(
-                      "account_billing.lblBillingCycle",
-                      "Billing Cycle",
-                    )}
-                  </Text>
-                  {accruedFrom && accruedThrough && (
-                    <Badge
-                      size="md"
-                      variant="light"
-                      color="gray"
-                      radius="sm"
-                      fw={"bolder"}
-                      leftSection={<IconCalendar size={12} />}
-                      styles={{
-                        root: { textTransform: "none", fontWeight: 500 },
-                      }}
-                    >
-                      {accruedFrom} — {accruedThrough}
-                    </Badge>
-                  )}
+                {accruedFrom && accruedThrough && (
+                  <Badge
+                    size="md"
+                    variant="light"
+                    radius="sm"
+                    className="billing-chip"
+                    leftSection={<IconCalendar size={12} />}
+                  >
+                    {accruedFrom} — {accruedThrough}
+                  </Badge>
+                )}
+
+                <Group gap={6} wrap="nowrap">
                   <Select
                     size="xs"
                     w={160}
@@ -515,92 +485,138 @@ export default function BillingSection({
                     onChange={onPeriodChange}
                     leftSection={<IconCalendar size={13} />}
                     rightSection={
-                      downloadingPeriod ? (
-                        <Loader size={12} color="indigo" />
-                      ) : hasMultiplePeriods ? (
-                        <IconChevronDown size={14} />
-                      ) : (
-                        <></>
-                      )
+                      hasMultiplePeriods ? <IconChevronDown size={14} /> : <></>
                     }
                     rightSectionPointerEvents="none"
                     allowDeselect={false}
+                    classNames={{
+                      dropdown: "billing-dropdown",
+                      option: "billing-option",
+                    }}
                     styles={{
                       input: { fontWeight: 600, fontSize: "12px" },
                     }}
                   />
+
+                  {showPeriodDownload && (
+                    <Tooltip
+                      label={translation(
+                        "account_billing.btnDownloadPdf",
+                        "Download Invoice PDF",
+                      )}
+                      withArrow
+                    >
+                      <ActionIcon
+                        variant="light"
+                        color="white"
+                        size="lg"
+                        radius="md"
+                        loading={downloadingPeriod === selectedPeriod}
+                        onClick={(e) => onDownloadInvoice(e, selectedPeriod)}
+                        aria-label={translation(
+                          "account_billing.btnDownloadPdf",
+                          "Download Invoice PDF",
+                        )}
+                      >
+                        <IconDownload size={16} />
+                      </ActionIcon>
+                    </Tooltip>
+                  )}
                 </Group>
               </Group>
+            </Group>
 
-              <Table verticalSpacing="sm">
-                <Table.Thead bg="gray.0">
-                  <Table.Tr>
-                    <Table.Th>
-                      {translation(
-                        "account_billing.thBilledItem",
-                        "Billed Item",
-                      )}
-                    </Table.Th>
-                    <Table.Th>
-                      {translation(
-                        "account_billing.thActivityRate",
-                        "Activity / Rate",
-                      )}
-                    </Table.Th>
-                    <Table.Th style={{ textAlign: "right" }}>
-                      {translation(
-                        "account_billing.thCurrentCost",
-                        "Current Cost ($)",
-                      )}
-                    </Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {billingItems.map((item, idx) => (
-                    <Table.Tr key={idx}>
-                      <Table.Td fw={500}>{item.item}</Table.Td>
-                      <Table.Td>
-                        <Text size="sm" c="dimmed">
-                          {item.detail}
-                        </Text>
-                      </Table.Td>
-                      <Table.Td style={{ textAlign: "right" }} fw={600}>
-                        ${item.cost.toFixed(2)}
-                      </Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
-
-              <Divider/>
-
-              <Group justify="end" wrap="wrap" mt={"sm"}>
-                <Stack gap={"sm"} align="flex-end">
-                  <Text size="xs" c="dimmed" fw={600} tt="uppercase">
+            {/* Desktop / tablet: table */}
+            <Table verticalSpacing="sm" visibleFrom="sm">
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>
+                    {translation("account_billing.thBilledItem", "Billed Item")}
+                  </Table.Th>
+                  <Table.Th>
                     {translation(
-                      "account_billing.txtCurrentAccruedCost",
-                      "Current Accrued Cost",
+                      "account_billing.thActivityRate",
+                      "Activity / Rate",
                     )}
-                  </Text>
-                  <Title order={2}>${totalEstimatedCost.toFixed(2)}</Title>
-                  {!isInvoiceGenerated && (
-                    <Badge
-                      size="sm"
-                      color="gray"
-                      variant="light"
-                      radius="sm"
-                      leftSection={<IconAlertCircle size={12} />}
-                    >
-                      {translation(
-                        "account_billing.txtInvoiceNotGenerated",
-                        "Invoice not generated yet",
-                      )}
-                    </Badge>
+                  </Table.Th>
+                  <Table.Th style={{ textAlign: "right" }}>
+                    {translation(
+                      "account_billing.thCurrentCost",
+                      "Current Cost ($)",
+                    )}
+                  </Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {billingItems.map((item, idx) => (
+                  <Table.Tr key={idx}>
+                    <Table.Td fw={500}>{item.item}</Table.Td>
+                    <Table.Td>
+                      <Text size="sm" c="dimmed">
+                        {item.detail}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td style={{ textAlign: "right" }} fw={600}>
+                      ${item.cost.toFixed(2)}
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+
+            <Stack gap="xs" hiddenFrom="sm">
+              {billingItems.map((item, idx) => (
+                <div key={idx} className="billing-mobile-item">
+                  <Group
+                    justify="space-between"
+                    align="flex-start"
+                    wrap="nowrap"
+                    gap="sm"
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <Text fw={600} size="sm">
+                        {item.item}
+                      </Text>
+                      <Text size="xs" c="dimmed" mt={2}>
+                        {item.detail}
+                      </Text>
+                    </div>
+                    <Text fw={700} size="sm" style={{ whiteSpace: "nowrap" }}>
+                      ${item.cost.toFixed(2)}
+                    </Text>
+                  </Group>
+                </div>
+              ))}
+            </Stack>
+
+            <Divider mt="sm" />
+
+            <Group justify="flex-end" wrap="wrap" mt="sm">
+              <Stack gap="sm" align="flex-end">
+                <Text size="xs" c="dimmed" fw={600} tt="uppercase">
+                  {translation(
+                    "account_billing.txtCurrentAccruedCost",
+                    "Current Accrued Cost",
                   )}
-                </Stack>
-              </Group>
-            </Paper>
-          </div>
+                </Text>
+                <Title order={2}>${totalEstimatedCost.toFixed(2)}</Title>
+                {!isInvoiceGenerated && (
+                  <Badge
+                    size="sm"
+                    variant="light"
+                    radius="sm"
+                    className="billing-chip"
+                    leftSection={<IconAlertCircle size={12} />}
+                  >
+                    {translation(
+                      "account_billing.txtInvoiceNotGenerated",
+                      "Invoice not generated yet",
+                    )}
+                  </Badge>
+                )}
+              </Stack>
+            </Group>
+          </Paper>
         </Stack>
       </Accordion.Panel>
     </Accordion.Item>
