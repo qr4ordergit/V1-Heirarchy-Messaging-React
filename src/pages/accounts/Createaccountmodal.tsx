@@ -586,6 +586,7 @@ export default function CreateAccountModal({
                 display: "flex",
                 alignItems: "end",
                 marginLeft: "300px",
+                marginRight: "15px",
               }}
             >
               {mode === "bulk"
