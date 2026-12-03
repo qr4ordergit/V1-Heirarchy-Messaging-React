@@ -287,10 +287,6 @@ export const USER_TO_USER_PERMISSIONS = {
     "reset-password": false,
     "reset-username-passkey": false,
   },
-  "users-accesstree": {
-    read: false,
-    update: false,
-  },
 };
 
 export const BOT_COMMON_PERMISSION = {
@@ -369,6 +365,14 @@ export const BOT_USER_PERMISSIONS = {
   "disappearing-messages": {
     create: false,
   },
+   "users-accesstree": {
+    "bulk-update": false,
+    "read-primary": false,
+  },
+ "user-billing" : {
+    "usage-and-estimate": false,
+    "invoice": false
+}
 };
 
 export const BOT_USER_TO_USER_PERMISSIONS = {
@@ -483,15 +487,19 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "user-account|reset-password": "Reset Password",
   "user-account|reset-username-passkey": "Set Username Passkey",
   "user-account|profile-update": "Profile Update",
-
-  // Manage Subuser Access & Permissions
-  "users-accesstree|read": "View",
-  "users-accesstree|update": "Update",
-
+  
   // BOT
-
+  
   // Messages
   "bot-messages|read": "View",
+
+  // Manage Subuser's Accessed Account's (Access & Permissions)
+  "users-accesstree|bulk-update": "Allow Bulk Subuser Creation",
+  "users-accesstree|read-primary": "Access Primary Account Subusers",
+
+  // Manage Primary
+  "user-billing|usage-and-estimate": "Check Usage & Estimate",
+  "user-billing|invoice": "Get Invoice",
 };
 
 export const COMMON_PERMISSION_GROUP_LABELS: Record<string, string> = {
@@ -509,11 +517,12 @@ export const COMMON_PERMISSION_GROUP_LABELS: Record<string, string> = {
   "chat-export": "Export Chats",
   "sub-users": "Manage Subuser Account",
   "user-account": "Manage Account",
-  "users-accesstree": "Manage Subuser's Accessed Accounts Access & Permissions",
 
   // BOT
 
   "bot-messages": "Messages",
+  "users-accesstree": "Manage Subuser's Accessed Account's (Access & Permissions)",
+  "user-billing" : "Manage Primary"
 };
 
 // export const USER_PERMISSION_GROUP_LABELS: Record<string, string> = {
