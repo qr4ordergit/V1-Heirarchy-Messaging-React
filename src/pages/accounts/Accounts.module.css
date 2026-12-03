@@ -769,7 +769,8 @@
 }
 
 .metaRow {
-  padding: 0 10px 0 13px;
+  padding: 0 0 0 4px;
+  flex: none;
 }
 .switchTrack {
   background: var(--surface-darker);
@@ -820,25 +821,25 @@
     border-radius: 16px;
   }
   .titleCard {
-    border-radius: 12px;
-    padding: 10px 16px;
+    border-radius: 16px;
+    padding: 14px 24px;
   }
   .titleCard :global(.mantine-Title-root) {
-    font-size: 18px;
+    font-size: 24px;
   }
   .titleCard :global(.mantine-Text-root) {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
-    margin-top: 0;
+    margin-top: 2px;
   }
   .addBtn {
-    border-radius: 12px !important;
-    padding: 0 20px !important;
-    min-height: 40px;
+    border-radius: 16px !important;
+    padding: 0 40px !important;
+    min-height: 64px;
   }
   .addBtnText {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
   }
 
   .searchWrapper {
@@ -939,11 +940,12 @@
   background-color: #000;
 }
 
-:global .account-modal .mantine-Modal-title {
+:global .account-modal .mantine-Modal-title,
+:global .account-modal-title .mantine-Modal-title {
   flex: 1;
   min-width: 0;
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 700;
   color: #fff;
 }
 
@@ -1128,4 +1130,98 @@
 }
 :global .account-menu .mantine-Menu-label {
   color: rgba(255, 255, 255, 0.65);
+}
+
+.pageStack {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.controlPanel {
+  flex: none;
+}
+.listBox {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: var(--app-surface-glass, rgba(74, 74, 74, 0.5));
+  border: 1px solid var(--line);
+}
+.listBox > * {
+  flex-shrink: 0;
+}
+.listBox > .listScroll {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.listScroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  margin-right: -8px;
+  padding-right: 2px;
+}
+.listScroll::-webkit-scrollbar {
+  width: 6px;
+}
+.listScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.listScroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+.listScroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.listPanel {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+@media (min-width: 641px) {
+  .searchWrapper .searchInputWrapper {
+    --input-height: 32px !important;
+    height: 32px;
+  }
+  .searchWrapper .searchInput {
+    height: 32px;
+    min-height: 32px;
+  }
+  .searchWrapper :global(.mantine-TextInput-section) {
+    height: 32px;
+  }
+
+  .headActions {
+    align-self: stretch;
+    align-items: stretch !important;
+  }
+  .addBtn {
+    height: 100% !important;
+    min-height: 64px;
+  }
+}
+
+.eyeBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+.eyeBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
