@@ -328,7 +328,7 @@ export default function Chatting() {
       if (msg?.double_encryption) {
         return <EncryptedChatCard msg={msg} />;
       } else {
-        const own_user_id = target_user ?? userDetails?.username;
+        const own_user_id = target_user || userDetails?.username;
         const isMe = own_user_id === msg.created_by;
 
         if (isMe) {
@@ -369,6 +369,21 @@ export default function Chatting() {
     }
   };
 
+  const handleScrollToBottom = () => {
+    if (!viewport.current) return;
+    if (!messages.length) return;
+
+    viewport.current.scrollTo({
+      top: viewport.current.scrollHeight,
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    if (fetchLoader) return;
+    handleScrollToBottom();
+  }, [fetchLoader]);
+
   // reset states
   useEffect(() => {
     setAllowNewFetch(false);
@@ -385,16 +400,6 @@ export default function Chatting() {
   useEffect(() => {
     initialApiCalls();
   }, [chatId]);
-
-  useEffect(() => {
-    if (fetchWithPagination) return;
-    if (viewport.current) {
-      viewport.current.scrollTo({
-        top: viewport.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  }, [messages.length, fetchLoader]);
 
   useEffect(() => {
     triggerHandler();

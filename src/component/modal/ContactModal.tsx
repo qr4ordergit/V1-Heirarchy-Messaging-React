@@ -141,7 +141,7 @@ const ContactModal = ({
       radius="lg"
       size="lg"
       title={
-        <span style={{ fontSize: 26, fontWeight: 700 }}>
+        <span style={{ fontSize: 18, fontWeight: 700 }}>
           {contact
             ? translation("contact.modalHeaderEditContact", "Edit Contact")
             : translation("contact.modalHeaderAddContact", "Add Contact")}

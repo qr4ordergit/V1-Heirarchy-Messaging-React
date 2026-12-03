@@ -181,7 +181,7 @@ export default function FeaturesSection({
   );
 
   return (
-    <Accordion.Item value="features">
+    <Accordion.Item value="features" className="accordion-item">
       <Accordion.Control
         icon={
           <ThemeIcon variant="light" color="indigo" radius="md" size={32}>

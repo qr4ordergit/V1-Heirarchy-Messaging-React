@@ -167,6 +167,42 @@
 }
 .glass-modal-header.mantine-Modal-header {
   background: transparent;
+  border-bottom: none;
+  position: relative;
+}
+
+/* Border aligned with title and close icon */
+.glass-modal-header.mantine-Modal-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Modal title */
+.glass-modal-title {
+  color: #fff;
+}
+
+/* Close icon default state */
+.glass-modal-close {
+  color: #fff !important;
+  background: transparent !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Close icon hover state */
+.glass-modal-close:hover {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Ensure X icon inherits the button color */
+.glass-modal-close svg {
+  color: inherit;
 }
 .glass-modal-title,
 .glass-modal-close {
