@@ -688,6 +688,10 @@ export function KeyringModal({ form }: { form: UseKeyrings["form"] }) {
               size="sm"
               color="indigo"
               checked={form.is2fa}
+              classNames={{
+                track: "twofa-switch-track",
+                thumb: "twofa-switch-thumb",
+              }}
               onChange={(e) => form.setIs2fa(e.currentTarget.checked)}
             />
           </Group>
