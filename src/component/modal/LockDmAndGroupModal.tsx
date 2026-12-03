@@ -229,6 +229,7 @@ const LockDmAndGroupModal = ({ data, onClose }: Props) => {
       }
       centered
     >
+                <Divider mb={"lg"}/>
       <Stack gap={"xs"}>
         <Select
           size="xs"

@@ -30,6 +30,7 @@ import {
   Indicator,
   Title,
   Pagination,
+  Divider
 } from "@mantine/core";
 import {
   IconDotsVertical,
@@ -2813,11 +2814,12 @@ export default function Accounts() {
         fullScreen
         radius={0}
       >
-        <Group gap="xs" mb={"md"}>
+        <Divider/>
+        <Group gap="xs" my={"md"}>
           {perTabs.map((tab) => (
             <Button
               key={tab.id}
-              size="xs"
+              size="sm"
               radius="xl"
               variant={perType === tab.id ? "filled" : "outline"}
               loading={tab.id === "uap" && loadingAP}
@@ -2843,11 +2845,11 @@ export default function Accounts() {
         </Group>
         {perType === "up" ? (
           loadingP ? (
-            <Flex justify="center" align="center" h="calc(100dvh - 122px)">
+            <Flex justify="center" align="center" h="calc(100dvh - 149px)">
               <Loader size="xs" />
             </Flex>
           ) : (
-            <Flex direction="column" h="calc(100dvh - 122px)" gap="md">
+            <Flex direction="column" h="calc(100dvh - 149px)" gap="md">
               <ScrollArea
                 h="100%"
                 type="auto"

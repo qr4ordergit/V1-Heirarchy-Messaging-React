@@ -6,6 +6,7 @@ import {
   Button,
   Center,
   Checkbox,
+  Divider,
   Flex,
   Loader,
   Modal,
@@ -52,19 +53,19 @@ interface UpdateUserPermissionsPayload {
 
 type UserPermissionChanges = Record<string, UpdateUserPermissionsPayload>;
 
-  interface userDetails {
-    id: string;
-    label: string | null;
-    display_name: string | null;
-    description: string | null;
-  }
+interface userDetails {
+  id: string;
+  label: string | null;
+  display_name: string | null;
+  description: string | null;
+}
 
-  interface AccessAndPermissionGridProps {
-    users: userDetails[];
-    targetUser: string;
-    targetUserName: string | null;
-    account_type? :string|null
-  }
+interface AccessAndPermissionGridProps {
+  users: userDetails[];
+  targetUser: string;
+  targetUserName: string | null;
+  account_type?: string | null;
+}
 
 interface AccessAndPermissionResponse {
   sub_users: UpdateUserPermissionsPayload[];
@@ -88,9 +89,8 @@ export default function AccessAndPermission({
   users,
   targetUser,
   targetUserName,
-  account_type
+  account_type,
 }: AccessAndPermissionGridProps) {
-  
   const { translation } = useTranslation();
 
   const [loading, setLoading] = useState(false);
@@ -134,7 +134,9 @@ export default function AccessAndPermission({
       const existingUser = previous[username];
 
       const currentPermissions = {
-        ...(account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS),
+        ...(account_type !== "bot"
+          ? USER_TO_USER_PERMISSIONS
+          : BOT_USER_TO_USER_PERMISSIONS),
         ...(existingUser?.permissions ?? {}),
       };
 
@@ -366,14 +368,14 @@ export default function AccessAndPermission({
 
   if (loadingAP) {
     return (
-      <Flex justify="center" align="center" h="calc(100dvh - 122px)">
+      <Flex justify="center" align="center" h="calc(100dvh - 149px)">
         <Loader size="xs" />
       </Flex>
     );
   }
 
   return (
-    <Flex direction="column" h="calc(100dvh - 122px)" gap="md">
+    <Flex direction="column" h="calc(100dvh - 149px)" gap="md">
       <Box
         style={{
           flex: 1,
@@ -416,123 +418,126 @@ export default function AccessAndPermission({
                   style={{
                     borderRadius: "10px",
                     overflow: "hidden",
-                      border : `1px solid var(--app-border-light)`
+                    border: `1px solid var(--app-border-light)`,
                   }}
                 >
-                  <Flex
-                    align="center"
-                    gap="md"
-                    justify="space-between"
+                  <Box
                     style={{
                       padding: "5px 10px",
                       cursor: canUserAccess ? "pointer" : "not-allowed",
                       background: "var(--app-surface-light)",
                     }}
-                    onClick={() =>
-                      canUserAccess &&
-                      setOpenedUserAcc((prev) =>
-                        prev === user.id ? null : user.id,
-                      )
-                    }
                   >
-                    {/* Left side */}
-                    <Flex align="center" gap="xs" className="min-w-0 flex-1">
-                      <Checkbox
-                        size="xs"
-                        checked={canUserAccess}
-                        onChange={(event) => {
-                          event.stopPropagation();
-
-                          handleAccessChange(
-                            user.id,
-                            event.currentTarget.checked,
-                          );
-
-                          setOpenedUserAcc(null);
-                        }}
-                      />
-
-                      {user.display_name !== "" ? (
-                        <Stack gap={0} className="min-w-0 flex-1">
-                          <Text size="xs" fw="bolder">
-                            {user.display_name}
-                          </Text>
-                          {user.description !== "" ? (
-                            <Text size="xs" c="white" truncate>
-                              {user.label} | {user.description}
-                            </Text>
-                          ) : (
-                            <Text size="xs" c="white">
-                              {user.label}
-                            </Text>
-                          )}
-                        </Stack>
-                      ) : user.description !== "" ? (
-                        <Text
+                    <Flex
+                      align="center"
+                      gap="md"
+                      justify="space-between"
+                      onClick={() =>
+                        canUserAccess &&
+                        setOpenedUserAcc((prev) =>
+                          prev === user.id ? null : user.id,
+                        )
+                      }
+                    >
+                      {/* Left side */}
+                      <Flex align="center" gap="xs" className="min-w-0 flex-1">
+                        <Checkbox
                           size="xs"
-                          fw="bolder"
-                          truncate
-                          className="min-w-0 flex-1"
-                        >
-                          {user.label} |{" "}
-                          <span style={{ color: "white", fontWeight: "normal" }}>
-                            {user.description}
-                          </span>
-                        </Text>
-                      ) : (
-                        <Text size="xs" fw="bolder">
-                          {user.label}
-                        </Text>
-                      )}
-                    </Flex>
+                          checked={canUserAccess}
+                          onChange={(event) => {
+                            event.stopPropagation();
 
-                    <Tooltip
-                      label={`
+                            handleAccessChange(
+                              user.id,
+                              event.currentTarget.checked,
+                            );
+
+                            setOpenedUserAcc(null);
+                          }}
+                        />
+
+                        {user.display_name !== "" ? (
+                          <Stack gap={0} className="min-w-0 flex-1">
+                            <Text size="xs" fw="bolder">
+                              {user.display_name}
+                            </Text>
+                            {user.description !== "" ? (
+                              <Text size="xs" c="white" truncate>
+                                {user.label} | {user.description}
+                              </Text>
+                            ) : (
+                              <Text size="xs" c="white">
+                                {user.label}
+                              </Text>
+                            )}
+                          </Stack>
+                        ) : user.description !== "" ? (
+                          <Text
+                            size="xs"
+                            fw="bolder"
+                            truncate
+                            className="min-w-0 flex-1"
+                          >
+                            {user.label} |{" "}
+                            <span
+                              style={{ color: "white", fontWeight: "normal" }}
+                            >
+                              {user.description}
+                            </span>
+                          </Text>
+                        ) : (
+                          <Text size="xs" fw="bolder">
+                            {user.label}
+                          </Text>
+                        )}
+                      </Flex>
+
+                      <Tooltip
+                        label={`
                           ${user.display_name !== "" ? user.display_name : user.label}'s
                         ${translation(
                           "manage_access_permissions_modal.tooltip_share_keyring_category",
                           "Keyring Categories",
                         )}
                         `}
-                      fz={"xs"}
-                    >
-                      <ActionIcon
-                      disabled={!canUserAccess}
-                        variant="transparent"
-                        color="white"
-                        radius={"sm"}
-                        size={"sm"}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setOpenedShareKeyringCategory(true);
-                          setSelectedAccount({
-                            id: user.id,
-                            name:
-                              user.display_name !== ""
-                                ? user.display_name
-                                : user.label,
-                          });
-                          fetchKeyringCategoryData(user.id);
-                        }}
-                        bg={"transparent"}
+                        fz={"xs"}
                       >
-                        <IconKey size={14} />
-                      </ActionIcon>
-                    </Tooltip>
+                        <ActionIcon
+                          disabled={!canUserAccess}
+                          variant="transparent"
+                          color="white"
+                          radius={"sm"}
+                          size={"sm"}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenedShareKeyringCategory(true);
+                            setSelectedAccount({
+                              id: user.id,
+                              name:
+                                user.display_name !== ""
+                                  ? user.display_name
+                                  : user.label,
+                            });
+                            fetchKeyringCategoryData(user.id);
+                          }}
+                          bg={"transparent"}
+                        >
+                          <IconKey size={14} />
+                        </ActionIcon>
+                      </Tooltip>
 
-                    {/* Arrow */}
-                    {!opend ? (
-                      <IconChevronDown size={15} />
-                    ) : (
-                      <IconChevronUp size={15} />
-                    )}
-                  </Flex>
+                      {/* Arrow */}
+                      {!opend ? (
+                        <IconChevronDown size={15} />
+                      ) : (
+                        <IconChevronUp size={15} />
+                      )}
+                    </Flex>
+                    {opend &&<Divider mt={5}/>}
+                  </Box>
                   {opend && (
                     <Stack
                       bg="var(--app-surface-light)"
-                      style={{
-                        borderTop: "1px solid var(--app-border-light)",
-                      }}
                       gap={"lg"}
                       pl={{ base: "xs", xs: "xl" }}
                       pt="xs"
@@ -549,7 +554,9 @@ export default function AccessAndPermission({
                           userHasPermission
                             ? hasAllPermissions(
                                 changes[user.id].permissions,
-                                account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS,
+                                account_type !== "bot"
+                                  ? USER_TO_USER_PERMISSIONS
+                                  : BOT_USER_TO_USER_PERMISSIONS,
                               )
                             : false
                         }
@@ -567,7 +574,9 @@ export default function AccessAndPermission({
                                 permissions: setAllPermissions(
                                   userHasPermission
                                     ? currentUser.permissions
-                                    : account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS,
+                                    : account_type !== "bot"
+                                      ? USER_TO_USER_PERMISSIONS
+                                      : BOT_USER_TO_USER_PERMISSIONS,
                                   checked,
                                 ),
                               },
@@ -575,59 +584,62 @@ export default function AccessAndPermission({
                           });
                         }}
                       />
-                      {Object.entries(account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS).map(
-                        ([groupKey, permissions]) => (
-                          <Stack key={groupKey} gap="xs">
-                            <Text size="xs" fw={"bolder"} c={"white"}>
-                              {translation(
-                                `permission_group_labels.${groupKey}`,
-                                COMMON_PERMISSION_GROUP_LABELS[groupKey] ??
-                                  groupKey,
-                              )}
-                            </Text>
+                      {Object.entries(
+                        account_type !== "bot"
+                          ? USER_TO_USER_PERMISSIONS
+                          : BOT_USER_TO_USER_PERMISSIONS,
+                      ).map(([groupKey, permissions]) => (
+                        <Stack key={groupKey} gap="xs">
+                          <Text size="xs" fw={"bolder"} c={"white"}>
+                            {translation(
+                              `permission_group_labels.${groupKey}`,
+                              COMMON_PERMISSION_GROUP_LABELS[groupKey] ??
+                                groupKey,
+                            )}
+                          </Text>
 
-                            <Flex gap="md" style={{ flexWrap: "wrap" }}>
-                              {Object.keys(permissions).map((permissionKey) => {
-                                const path = `${groupKey}|${permissionKey}`;
+                          <Flex gap="md" style={{ flexWrap: "wrap" }}>
+                            {Object.keys(permissions).map((permissionKey) => {
+                              const path = `${groupKey}|${permissionKey}`;
 
-                                const checked = getPermissionValue(
-                                  currentUser?.permissions ?? {},
-                                  path,
-                                );
+                              const checked = getPermissionValue(
+                                currentUser?.permissions ?? {},
+                                path,
+                              );
 
-                                const disabled = isPermissionDisabled(
-                                  groupKey,
-                                  permissionKey,
-                                  Object.keys(currentUser?.permissions).length >
-                                    0
-                                    ? currentUser?.permissions
-                                    : account_type!=="bot" ? USER_TO_USER_PERMISSIONS : BOT_USER_TO_USER_PERMISSIONS,
-                                );
+                              const disabled = isPermissionDisabled(
+                                groupKey,
+                                permissionKey,
+                                Object.keys(currentUser?.permissions).length > 0
+                                  ? currentUser?.permissions
+                                  : account_type !== "bot"
+                                    ? USER_TO_USER_PERMISSIONS
+                                    : BOT_USER_TO_USER_PERMISSIONS,
+                              );
 
-                                return (
-                                  <Checkbox
-                                    key={path}
-                                    size="xs"
-                                    checked={checked}
-                                    disabled={disabled}
-                                    label={translation(
-                                      `permission_labels.${path}`,
-                                      PERMISSION_LABELS[path] ?? permissionKey,
-                                    )}
-                                    onChange={(event) =>
-                                      handlePermissionChange(
-                                        user.id,
-                                        path,
-                                        event.currentTarget.checked,
-                                      )
-                                    }
-                                  />
-                                );
-                              })}
-                            </Flex>
-                          </Stack>
-                        ),
-                      )}
+                              return (
+                                <Checkbox
+                                  key={path}
+                                  size="xs"
+                                  checked={checked}
+                                  disabled={disabled}
+                                  label={translation(
+                                    `permission_labels.${path}`,
+                                    PERMISSION_LABELS[path] ?? permissionKey,
+                                  )}
+                                  onChange={(event) =>
+                                    handlePermissionChange(
+                                      user.id,
+                                      path,
+                                      event.currentTarget.checked,
+                                    )
+                                  }
+                                />
+                              );
+                            })}
+                          </Flex>
+                        </Stack>
+                      ))}
                     </Stack>
                   )}
                 </Box>
@@ -643,7 +655,7 @@ export default function AccessAndPermission({
           onClick={handleSave}
           disabled={loading}
           loading={loading}
-                  color="var(--app-surface-glass)"
+          color="var(--app-surface-glass)"
         >
           {translation(
             "manage_access_permissions_modal.btn_save_changes",
@@ -653,7 +665,7 @@ export default function AccessAndPermission({
       </Flex>
 
       <Modal
-      className="custom-modal"
+        className="custom-modal"
         centered
         opened={openedShareKeyringCategory}
         onClose={() => {
@@ -676,6 +688,7 @@ export default function AccessAndPermission({
           </Text>
         }
       >
+                <Divider mb={"lg"}/>
         {sharedKCLoading.list ? (
           <Center>
             <Loader size={"xs"} />

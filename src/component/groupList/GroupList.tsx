@@ -7,6 +7,7 @@ import {
   ActionIcon,
   Button,
   Center,
+  Divider,
   Group,
   Loader,
   Modal,
@@ -291,6 +292,7 @@ const GroupList = ({viewportRef} :GroupListProps) => {
           title={translation("chat_page.label_leave_group", "Leave Group")}
           centered
         >
+                          <Divider mb={"lg"}/>
           <Text size="xs">
             {translation(
               "chat_page.alert_leave_group",

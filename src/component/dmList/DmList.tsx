@@ -12,6 +12,7 @@ import {
   ActionIcon,
   Button,
   Center,
+  Divider,
   Group,
   Loader,
   Modal,
@@ -318,6 +319,7 @@ const DmList = ({ viewportRef }: DmListProps) => {
           )}
           centered
         >
+                          <Divider mb={"lg"}/>
           <Text size="xs">
             {translation(
               "chat_page.alert_delete_con",
