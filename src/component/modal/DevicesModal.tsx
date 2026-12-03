@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Center,
+  Divider,
   Group,
   Loader,
   Modal,
@@ -102,6 +103,7 @@ export default function DevicesModal({ opened, onClose, className }: Props) {
       centered
       size="md"
     >
+      <Divider mb="md" />
       <Stack gap="sm">
         {error && (
           <Alert

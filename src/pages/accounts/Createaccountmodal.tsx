@@ -19,6 +19,7 @@ import {
   Text,
   Textarea,
   TextInput,
+  Divider,
 } from "@mantine/core";
 
 import {
@@ -604,6 +605,7 @@ export default function CreateAccountModal({
       radius="md"
       size="lg"
     >
+      <Divider mb="md" />
       {accountStep === "form" && mode === "bulk" ? (
         <BulkUploadPanel
           job={bulkJob}

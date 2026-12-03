@@ -30,7 +30,7 @@ import {
   Indicator,
   Title,
   Pagination,
-  Divider
+  Divider,
 } from "@mantine/core";
 import {
   IconDotsVertical,
@@ -2197,7 +2197,7 @@ export default function Accounts() {
                   </div>
 
                   {totalPages > 1 && (
-                    <Center mt="sm" style={{ width: "100%" }}>
+                    <Center style={{ width: "100%" }}>
                       <ScrollArea
                         type="auto"
                         scrollbarSize={4}
@@ -2208,11 +2208,11 @@ export default function Accounts() {
                           onChange={setCurrentPage}
                           total={totalPages}
                           radius="xl"
-                          size={isMobile ? "xs" : "md"}
+                          size="xs"
                           siblings={isMobile ? 0 : 1}
-                          boundaries={isMobile ? 1 : 1}
-                          withEdges={!isMobile}
-                          gap={isMobile ? 4 : "sm"}
+                          boundaries={1}
+                          withEdges={false}
+                          gap={4}
                         />
                       </ScrollArea>
                     </Center>
@@ -2265,6 +2265,7 @@ export default function Accounts() {
         centered
         radius="md"
       >
+        <Divider mb="md" />
         <Stack gap="md">
           {deleteError && (
             <Alert
@@ -2480,6 +2481,7 @@ export default function Accounts() {
         centered
         radius="md"
       >
+        <Divider mb="md" />
         <Stack gap="md">
           {passwordError && (
             <Alert
@@ -2569,6 +2571,7 @@ export default function Accounts() {
         centered
         radius="md"
       >
+        <Divider mb="md" />
         <Stack gap="md">
           {profileError && (
             <Alert
@@ -2719,6 +2722,7 @@ export default function Accounts() {
         centered
         radius="md"
       >
+        <Divider mb="md" />
         <Stack gap="md">
           {lockError && (
             <Alert
@@ -2843,7 +2847,7 @@ export default function Accounts() {
         fullScreen
         radius={0}
       >
-        <Divider/>
+        <Divider />
         <Group gap="xs" my={"md"}>
           {perTabs.map((tab) => (
             <Button
