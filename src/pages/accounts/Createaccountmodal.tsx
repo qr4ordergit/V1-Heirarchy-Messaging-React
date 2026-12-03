@@ -551,7 +551,7 @@ export default function CreateAccountModal({
       onClose={handleClose}
       title={
         <Group justify="space-between" wrap="nowrap" style={{ width: "100%" }}>
-          <Text size="md" c="white">
+          <Text size="md" c="white" fw={700}>
             {accountStep === "verify"
               ? translation(
                   "create_account_modal.titleVerifyPhoneNumber",

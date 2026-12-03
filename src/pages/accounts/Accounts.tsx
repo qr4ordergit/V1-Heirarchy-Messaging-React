@@ -318,6 +318,19 @@ export default function Accounts() {
     }));
 
   const togglePasskeyVisibility = (account: Account) => {
+    if (!visiblePasskeys[account.user_id] && !getPlainPasskey(account)) {
+      notifications.show({
+        color: "yellow",
+        title: translation(
+          "accounts_page.ntfyPasskeyUnavailableTitle",
+          "Passkey not available",
+        ),
+        message: translation(
+          "accounts_page.ntfyPasskeyUnavailableMsg",
+          "The saved passkey could not be read for this account. Open Passkey & Lock and set it again.",
+        ),
+      });
+    }
     setVisiblePasskeys((prev) => ({
       ...prev,
       [account.user_id]: !prev[account.user_id],
@@ -1369,9 +1382,9 @@ export default function Accounts() {
             {account.isLocked && !isMobile && (
               <span className={classes.passkey}>
                 {isPasskeyVisible ? plainPasskey || "—" : "••••••"}
-                <ActionIcon
-                  variant="transparent"
-                  size="xs"
+                <button
+                  type="button"
+                  className={classes.eyeBtn}
                   aria-label={
                     isPasskeyVisible
                       ? translation(
@@ -1383,14 +1396,17 @@ export default function Accounts() {
                           "Show passkey",
                         )
                   }
-                  onClick={() => togglePasskeyVisibility(account)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    togglePasskeyVisibility(account);
+                  }}
                 >
                   {isPasskeyVisible ? (
-                    <IconEyeOff size={12} />
+                    <IconEyeOff size={14} />
                   ) : (
-                    <IconEye size={12} />
+                    <IconEye size={14} />
                   )}
-                </ActionIcon>
+                </button>
               </span>
             )}
           </div>
@@ -1834,7 +1850,7 @@ export default function Accounts() {
             </Center>
           </Card>
         ) : (
-          <Stack gap="xl">
+          <Stack gap="xl" className={classes.pageStack}>
             {filteredAccounts
               .filter((account) => account.user_id === userDetails?.username)
               .map((account) => {
@@ -1869,7 +1885,7 @@ export default function Accounts() {
               filteredAccounts.some(
                 (account) => account.user_id !== userDetails?.username,
               )) && (
-              <Stack gap="sm">
+              <Stack gap={10} className={classes.pageStack}>
                 <div className={classes.controlPanel}>
                   <div className={classes.headRow}>
                     {isHubAccountLoggedIn ? (
@@ -2006,6 +2022,9 @@ export default function Accounts() {
                       </Text>
                     )}
                   </div>
+                </div>
+
+                <div className={classes.listBox}>
                   {accounts.length > 0 && (
                     <div className={classes.searchWrapper}>
                       <TextInput
@@ -2087,107 +2106,112 @@ export default function Accounts() {
                       />
                     </div>
                   )}
-                </div>
 
-                {accounts.length > 1 && (
-                  <Group
-                    justify="space-between"
-                    align="center"
-                    wrap="wrap"
-                    className={classes.metaRow}
-                  >
-                    <Text size="xs" c="dimmed">
-                      {totalManagedAccounts > 0 && (
-                        <>
-                          {translation("accounts_page.txtShowing", "Showing")}{" "}
-                          {(safeCurrentPage - 1) * ACCOUNTS_PAGE_SIZE + 1}–
-                          {Math.min(
-                            safeCurrentPage * ACCOUNTS_PAGE_SIZE,
-                            totalManagedAccounts,
-                          )}{" "}
-                          {translation("accounts_page.txtTotal", "of")}{" "}
-                          {totalManagedAccounts}{" "}
-                          {totalManagedAccounts === 1
-                            ? translation("accounts_page.txtAccount", "account")
-                            : translation(
-                                "accounts_page.txtAccounts",
-                                "accounts",
-                              )}
-                        </>
-                      )}
-                    </Text>
-
-                    {isHubAccountLoggedIn && (
-                      <Switch
-                        size="xs"
-                        ml="auto"
-                        labelPosition="left"
-                        label={translation(
-                          "accounts_page.labelToggleBotAccounts",
-                          "Toggle to access bot accounts",
-                        )}
-                        checked={accountTypeFilter === "bot"}
-                        onChange={(e) => {
-                          const checked = e.currentTarget.checked;
-                          setAccountTypeFilter(checked ? "bot" : "user");
-                          setCurrentPage(1);
-                        }}
-                        classNames={{
-                          track: classes.switchTrack,
-                          thumb: classes.switchThumb,
-                        }}
-                        styles={{
-                          label: {
-                            fontSize: "var(--mantine-font-size-xs)",
-                            color: "var(--mantine-color-dimmed)",
-                          },
-                        }}
-                      />
-                    )}
-                  </Group>
-                )}
-
-                {totalManagedAccounts === 0 && (
-                  <Text size="sm" c="dimmed" ta="center" py="md">
-                    {accountTypeFilter === "bot"
-                      ? translation(
-                          "accounts_page.txtNoBotAccountsFound",
-                          "No bot accounts found.",
-                        )
-                      : translation(
-                          "accounts_page.txtNoNormalAccountsFound",
-                          "No normal accounts found.",
-                        )}
-                  </Text>
-                )}
-
-                <Stack gap="md" className={classes.listPanel}>
-                  {paginatedManagedAccounts.map((account, i) => {
-                    return renderAccountRow(account, i, false);
-                  })}
-                </Stack>
-
-                {totalPages > 1 && (
-                  <Center mt="sm" style={{ width: "100%" }}>
-                    <ScrollArea
-                      type="auto"
-                      scrollbarSize={4}
-                      style={{ maxWidth: "100%" }}
+                  {accounts.length > 1 && (
+                    <Group
+                      justify="space-between"
+                      align="center"
+                      wrap="wrap"
+                      className={classes.metaRow}
                     >
-                      <Pagination
-                        value={safeCurrentPage}
-                        onChange={setCurrentPage}
-                        total={totalPages}
-                        radius="xl"
-                        size={isMobile ? "xs" : "md"}
-                        siblings={isMobile ? 0 : 1}
-                        boundaries={isMobile ? 1 : 1}
-                        withEdges={!isMobile}
-                        gap={isMobile ? 4 : "sm"}
-                      />
-                    </ScrollArea>
-                  </Center>
-                )}
+                      <Text size="xs" c="dimmed">
+                        {totalManagedAccounts > 0 && (
+                          <>
+                            {translation("accounts_page.txtShowing", "Showing")}{" "}
+                            {(safeCurrentPage - 1) * ACCOUNTS_PAGE_SIZE + 1}–
+                            {Math.min(
+                              safeCurrentPage * ACCOUNTS_PAGE_SIZE,
+                              totalManagedAccounts,
+                            )}{" "}
+                            {translation("accounts_page.txtTotal", "of")}{" "}
+                            {totalManagedAccounts}{" "}
+                            {totalManagedAccounts === 1
+                              ? translation(
+                                  "accounts_page.txtAccount",
+                                  "account",
+                                )
+                              : translation(
+                                  "accounts_page.txtAccounts",
+                                  "accounts",
+                                )}
+                          </>
+                        )}
+                      </Text>
+
+                      {isHubAccountLoggedIn && (
+                        <Switch
+                          size="xs"
+                          ml="auto"
+                          labelPosition="left"
+                          label={translation(
+                            "accounts_page.labelToggleBotAccounts",
+                            "Toggle to access bot accounts",
+                          )}
+                          checked={accountTypeFilter === "bot"}
+                          onChange={(e) => {
+                            const checked = e.currentTarget.checked;
+                            setAccountTypeFilter(checked ? "bot" : "user");
+                            setCurrentPage(1);
+                          }}
+                          classNames={{
+                            track: classes.switchTrack,
+                            thumb: classes.switchThumb,
+                          }}
+                          styles={{
+                            label: {
+                              fontSize: "var(--mantine-font-size-xs)",
+                              color: "var(--mantine-color-dimmed)",
+                            },
+                          }}
+                        />
+                      )}
+                    </Group>
+                  )}
+
+                  {totalManagedAccounts === 0 && (
+                    <Text size="sm" c="dimmed" ta="center" py="md">
+                      {accountTypeFilter === "bot"
+                        ? translation(
+                            "accounts_page.txtNoBotAccountsFound",
+                            "No bot accounts found.",
+                          )
+                        : translation(
+                            "accounts_page.txtNoNormalAccountsFound",
+                            "No normal accounts found.",
+                          )}
+                    </Text>
+                  )}
+
+                  <div className={classes.listScroll}>
+                    <Stack gap="md" className={classes.listPanel}>
+                      {paginatedManagedAccounts.map((account, i) => {
+                        return renderAccountRow(account, i, false);
+                      })}
+                    </Stack>
+                  </div>
+
+                  {totalPages > 1 && (
+                    <Center mt="sm" style={{ width: "100%" }}>
+                      <ScrollArea
+                        type="auto"
+                        scrollbarSize={4}
+                        style={{ maxWidth: "100%" }}
+                      >
+                        <Pagination
+                          value={safeCurrentPage}
+                          onChange={setCurrentPage}
+                          total={totalPages}
+                          radius="xl"
+                          size={isMobile ? "xs" : "md"}
+                          siblings={isMobile ? 0 : 1}
+                          boundaries={isMobile ? 1 : 1}
+                          withEdges={!isMobile}
+                          gap={isMobile ? 4 : "sm"}
+                        />
+                      </ScrollArea>
+                    </Center>
+                  )}
+                </div>
               </Stack>
             )}
           </Stack>
@@ -2783,7 +2807,7 @@ export default function Accounts() {
       </Modal>
 
       <Modal
-        className="custom-modal"
+        className="custom-modal account-modal-title"
         opened={accessAndPermissions.open}
         onClose={onCloseAccessAndPermissions}
         title={
