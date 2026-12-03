@@ -416,6 +416,7 @@ export default function AccessAndPermission({
                   style={{
                     borderRadius: "10px",
                     overflow: "hidden",
+                      border : `1px solid var(--app-border-light)`
                   }}
                 >
                   <Flex
@@ -530,7 +531,7 @@ export default function AccessAndPermission({
                     <Stack
                       bg="var(--app-surface-light)"
                       style={{
-                        borderTop: "1px solid white",
+                        borderTop: "1px solid var(--app-border-light)",
                       }}
                       gap={"lg"}
                       pl={{ base: "xs", xs: "xl" }}

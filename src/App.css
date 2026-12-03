@@ -85,6 +85,8 @@ body {
 
 .custom-modal .mantine-Paper-root{
   background-color: black;
+   border: 2px solid var(--app-surface-glass) !important;
+  border-radius: 10px !important;
 }
 .custom-modal .mantine-Modal-header{
   background-color: black;
