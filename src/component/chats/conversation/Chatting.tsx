@@ -369,6 +369,21 @@ export default function Chatting() {
     }
   };
 
+  const handleScrollToBottom = () => {
+    if (!viewport.current) return;
+    if (!messages.length) return;
+
+    viewport.current.scrollTo({
+      top: viewport.current.scrollHeight,
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    if (fetchLoader) return;
+    handleScrollToBottom();
+  }, [fetchLoader]);
+
   // reset states
   useEffect(() => {
     setAllowNewFetch(false);
@@ -385,16 +400,6 @@ export default function Chatting() {
   useEffect(() => {
     initialApiCalls();
   }, [chatId]);
-
-  useEffect(() => {
-    if (fetchWithPagination) return;
-    if (viewport.current) {
-      viewport.current.scrollTo({
-        top: viewport.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  }, [messages.length, fetchLoader]);
 
   useEffect(() => {
     triggerHandler();
