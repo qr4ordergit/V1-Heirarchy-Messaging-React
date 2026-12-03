@@ -84,7 +84,7 @@ export default function ConversationPanel() {
           }}
         >
           <ScrollArea h="100%" offsetScrollbars scrollbarSize={0} viewportRef={viewportRef}>
-            {type === "dm" ? <DmList viewportRef={viewportRef}/> : <GroupList />}
+            {type === "dm" ? <DmList viewportRef={viewportRef}/> : <GroupList viewportRef={viewportRef}/>}
           </ScrollArea>
         </Box>
       </Stack>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { GroupService } from "../../api/services/groups.service";
 import { Notification } from "../../utils/notification";
 import { useGroupListStore } from "../../store/groups/group.list.store";
@@ -29,7 +29,13 @@ interface SelectedGrouptate {
   group_name: string;
 }
 
-const GroupList = () => {
+interface GroupListProps {
+  viewportRef: RefObject<HTMLDivElement | null>;
+}
+
+const PAGE_SIZE = 10;
+
+const GroupList = ({viewportRef} :GroupListProps) => {
   const groups = useGroupListStore((state) => state.groups);
   const setGroups = useGroupListStore((state) => state.setGroups);
   const reset = useGroupListStore((state) => state.reset);
@@ -43,6 +49,14 @@ const GroupList = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
   const [leaveOpened, setLeaveOpened] = useState(false);
+
+    const [loadingMore, setLoadingMore] = useState(false);
+  
+    const bottomRef = useRef<HTMLDivElement>(null);
+  
+    const cursorRef = useRef<string | null>(null);
+    const hasMoreRef = useRef(true);
+    const loadingMoreRef = useRef(false);
 
   const [selectedGroup, setSelectedGroup] = useState<SelectedGrouptate>({
     group_id: "",
@@ -69,8 +83,13 @@ const GroupList = () => {
   const loadGroups = async () => {
     try {
       setLoading(true);
-      const groups = await GroupService.getGroups();
-      setGroups(groups.data);
+      cursorRef.current = null;
+      hasMoreRef.current = true;
+      const res = await GroupService.getGroups({limit : PAGE_SIZE});
+      setGroups(res.data);
+      cursorRef.current = res.pagination.next_cursor;
+      hasMoreRef.current = res.pagination.has_more;
+
     } catch (error) {
       if (axios.isAxiosError(error)) {
         Notification.error(
@@ -150,11 +169,72 @@ const GroupList = () => {
     }
   };
 
+    const loadMoreGroups = useCallback(async () => {
+      
+    if (loadingMoreRef.current || !hasMoreRef.current || !cursorRef.current) {
+      return;
+    }
+
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+
+    try {
+      const res = await GroupService.getGroups({
+        limit: PAGE_SIZE,
+        cursor: cursorRef.current,
+      });
+
+      const newGroups = res.data;
+
+      if (newGroups.length > 0) {
+        setGroups([...useGroupListStore.getState().groups, ...newGroups]);
+      }
+      cursorRef.current = res.pagination.next_cursor;
+
+        hasMoreRef.current =  res.pagination.has_more;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        Notification.error(
+          error.response?.data?.message || error.message,
+          error.response?.data?.error,
+        );
+      } else if (error instanceof Error) {
+        Notification.error(error.message);
+      }
+    } finally {
+      loadingMoreRef.current = false;
+      setLoadingMore(false);
+    }
+  }, [setGroups]);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadGroups();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+    useEffect(() => {
+    const rootElement = viewportRef.current;
+    const targetElement = bottomRef.current;
+
+    if (!rootElement || !targetElement || loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          loadMoreGroups();
+        }
+      },
+      {
+        root: rootElement,
+        threshold: 0.1,
+      },
+    );
+
+    observer.observe(targetElement);
+
+    return () => observer.disconnect();
+  }, [loadMoreGroups, viewportRef, loading]);
 
   return !loading ? (
     filteredGroups.length > 0 ? (
@@ -183,6 +263,13 @@ const GroupList = () => {
               }
             />
           ))}
+          <div ref={bottomRef} style={{ height: 10 }} />
+
+          {loadingMore && (
+            <Center py="xs">
+              <Loader size={18} />
+            </Center>
+          )}
         </Stack>
         <ActionIcon
           pos="absolute"
