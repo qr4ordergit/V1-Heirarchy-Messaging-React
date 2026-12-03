@@ -65,7 +65,6 @@ export default function TextFilterInputBox() {
               input: {
                 borderRadius: 999,
                 padding: "10px 16px",
-                backgroundColor: "var(--mantine-color-gray-0)",
               },
             }}
             value={message}

@@ -328,7 +328,7 @@ export default function Chatting() {
       if (msg?.double_encryption) {
         return <EncryptedChatCard msg={msg} />;
       } else {
-        const own_user_id = target_user ?? userDetails?.username;
+        const own_user_id = target_user || userDetails?.username;
         const isMe = own_user_id === msg.created_by;
 
         if (isMe) {

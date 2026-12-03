@@ -16,6 +16,7 @@ applyAppTheme();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <MantineProvider
+      defaultColorScheme="dark"
       theme={{
         fontFamily: "Inter, sans-serif",
         headings: {
