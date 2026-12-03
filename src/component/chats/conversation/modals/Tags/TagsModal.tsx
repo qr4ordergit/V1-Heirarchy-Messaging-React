@@ -1,5 +1,13 @@
 import { useEffect, useState, useTransition } from "react";
-import { Button, Group, Loader, Modal, Stack, Text } from "@mantine/core";
+import {
+  Button,
+  Divider,
+  Group,
+  Loader,
+  Modal,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { useTriggerStore } from "../../../../../store/trigger/trigger.store";
 import { TRIGGERS } from "../../../../../utils/constant";
 import { api } from "../../../../../api/axios";
@@ -145,6 +153,7 @@ function TagsModal() {
         </Text>
       }
     >
+      <Divider mb={6} />
       <Stack gap="md">
         {fetchLoader ? (
           <Group>

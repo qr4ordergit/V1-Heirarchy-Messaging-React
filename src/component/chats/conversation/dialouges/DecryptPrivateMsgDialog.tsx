@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  Divider,
   Flex,
   Group,
   Loader,
@@ -307,6 +308,7 @@ function DecryptPrivateMsgDialog() {
         </Text>
       }
     >
+      <Divider mb={6} />
       <div>
         {decryptLoader1 ? (
           <Group>

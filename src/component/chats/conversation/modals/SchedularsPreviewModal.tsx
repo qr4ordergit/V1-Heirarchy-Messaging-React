@@ -1,4 +1,4 @@
-import { Modal, Stack, Text } from "@mantine/core";
+import { Divider, Modal, Stack, Text } from "@mantine/core";
 import { useOpenerStore } from "../../../../store/openers/opener.store";
 import { OPENERS } from "../../../../utils/constant";
 import { api } from "../../../../api/axios";
@@ -70,6 +70,7 @@ function SchedularsPreviewModal() {
       size={"lg"}
       radius={"lg"}
     >
+      <Divider mb={6} />
       {fetchLoader ? (
         <Text className="text-gray-600" size="sm">
           {translation(

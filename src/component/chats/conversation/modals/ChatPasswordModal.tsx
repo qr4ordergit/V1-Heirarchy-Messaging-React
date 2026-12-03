@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  Divider,
   Fieldset,
   Flex,
   Group,
@@ -374,6 +375,7 @@ function ChatPasswordModal() {
       centered
       radius={"lg"}
     >
+      <Divider mb={6} />
       <Fieldset
         legend={translation(
           "chat_history.modal-chat-pass-legend",

@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Flex,
   Modal,
   MultiSelect,
@@ -361,6 +362,7 @@ function PrivateMessagePayloadModal() {
       centered
       radius={"lg"}
     >
+      <Divider mb={6} />
       <SegmentedControl
         fullWidth
         data={["MANUAL PASSWORD", "KEYRING"]}

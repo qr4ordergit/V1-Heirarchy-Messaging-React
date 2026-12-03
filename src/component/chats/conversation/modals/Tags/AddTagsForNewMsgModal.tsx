@@ -1,4 +1,4 @@
-import { Button, Group, Modal, Text } from "@mantine/core";
+import { Button, Divider, Group, Modal, Text } from "@mantine/core";
 import { TRIGGERS } from "../../../../../utils/constant";
 import TagsProvider from "./TagsProvider";
 import { useState } from "react";
@@ -40,6 +40,7 @@ function AddTagsForNewMsgModal() {
       title={<Text fw={700}>Add Tags</Text>}
       radius={"lg"}
     >
+      <Divider mb={6} />
       <TagsProvider
         selectedTags={selectedTags}
         setSelectedTags={setSelectedTags}

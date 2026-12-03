@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Flex,
   Modal,
   MultiSelect,
@@ -263,6 +264,7 @@ function EditScheduleMsgModal() {
       onClose={onClose}
       title={<Text fw={700}>Edit message</Text>}
     >
+      <Divider mb={6} />
       <Stack>
         <Textarea
           placeholder="Enter message"
