@@ -111,7 +111,7 @@ export default function BillingSection({
     !selectedPeriodHasInvoice;
 
   return (
-    <Accordion.Item value="billing">
+    <Accordion.Item value="billing" className="accordion-item">
       <Accordion.Control
         icon={
           <ThemeIcon variant="light" color="teal" radius="md" size={32}>
@@ -466,11 +466,21 @@ export default function BillingSection({
 
                 {accruedFrom && accruedThrough && (
                   <Badge
-                    size="md"
+                    size="lg"
                     variant="light"
                     radius="sm"
                     className="billing-chip"
-                    leftSection={<IconCalendar size={12} />}
+                    leftSection={<IconCalendar size={14} />}
+                    styles={{
+                      root: {
+                        height: 28,
+                        fontSize: 12,
+                        paddingInline: 12,
+                      },
+                      label: {
+                        fontWeight: 500,
+                      },
+                    }}
                   >
                     {accruedFrom} — {accruedThrough}
                   </Badge>

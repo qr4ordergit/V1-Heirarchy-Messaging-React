@@ -166,3 +166,21 @@
   border: none;
   border-top: 1px solid var(--app-border-light);
 }
+
+/* Default accordion control */
+.accordion-item .mantine-Accordion-control {
+  transition: background-color 200ms ease, border-color 200ms ease;
+  border-bottom: 2px solid transparent;
+}
+
+/* When accordion is expanded */
+.accordion-item
+  .mantine-Accordion-control[data-active] {
+  background: rgba(32, 201, 151, 0.08);
+  border-bottom: 2px solid #20c997;
+}
+
+/* Smooth transition for the accordion panel */
+.accordion-item .mantine-Accordion-panel {
+  transition: all 200ms ease;
+}

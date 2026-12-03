@@ -382,17 +382,6 @@ export function TagsSection({ tags }: { tags: UseTags }) {
       loading={tags.loading}
       onToggle={tags.toggle}
     >
-      {tags.tags.length > 0 && (
-        <SearchInput
-          value={tags.searchQuery}
-          onChange={tags.setSearchQuery}
-          placeholder={translation(
-            "profile.placeholderSearchTags",
-            "Search tags...",
-          )}
-        />
-      )}
-
       {tags.isAdding ? (
         <div className="glass-row glass-row-flex">
           <TextInput
@@ -436,6 +425,17 @@ export function TagsSection({ tags }: { tags: UseTags }) {
         <DashedAddButton onClick={tags.startAdding}>
           {translation("profile.btnAddNewTag", "Add New Tag")}
         </DashedAddButton>
+      )}
+
+      {tags.tags.length > 0 && (
+        <SearchInput
+          value={tags.searchQuery}
+          onChange={tags.setSearchQuery}
+          placeholder={translation(
+            "profile.placeholderSearchTags",
+            "Search tags...",
+          )}
+        />
       )}
 
       {tags.loading ? (
@@ -574,6 +574,10 @@ export function KeyringSection({ keyrings }: { keyrings: UseKeyrings }) {
       loading={keyrings.loading}
       onToggle={keyrings.toggle}
     >
+      <DashedAddButton onClick={keyrings.startAdd}>
+        {translation("profile.btnAddNewKeyring", "Add Keyring Category")}
+      </DashedAddButton>
+
       {keyrings.items.length > 0 && (
         <SearchInput
           value={keyrings.searchQuery}
@@ -584,10 +588,6 @@ export function KeyringSection({ keyrings }: { keyrings: UseKeyrings }) {
           )}
         />
       )}
-
-      <DashedAddButton onClick={keyrings.startAdd}>
-        {translation("profile.btnAddNewKeyring", "Add Keyring Category")}
-      </DashedAddButton>
 
       {keyrings.loading ? (
         <div className="flex justify-center items-center py-4">
@@ -658,6 +658,7 @@ export function KeyringModal({ form }: { form: UseKeyrings["form"] }) {
             "profile.placeholderCategoryName",
             "e.g. ByHUB Passwords, Personal Keys",
           )}
+          className="mt-2"
           size="sm"
           required
           value={form.categoryName}
