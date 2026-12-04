@@ -1235,13 +1235,16 @@ export default function Accounts() {
     try {
       setLoadingP(true);
       const res = await AcessAndPermissionService.getUserPermission(user_id);
-      delete res.permissions["sub-users"];
       delete res.permissions.keyring;
       if (account_type !== 'bot') {
         delete res.permissions["users-accesstree"];
+      delete res.permissions["sub-users"];
       }else{
         delete res.permissions["users-accesstree"].read;
         delete res.permissions["users-accesstree"].update;
+      delete res.permissions["sub-users"].read;
+      delete res.permissions["sub-users"].update;
+      delete res.permissions["sub-users"].delete;
       }
       delete res.permissions["shared-keyring-category"];
       setChanges(res);

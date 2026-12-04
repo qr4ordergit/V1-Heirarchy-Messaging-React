@@ -372,6 +372,10 @@ export const BOT_USER_PERMISSIONS = {
  "user-billing" : {
     "usage-and-estimate": false,
     "invoice": false
+},
+"sub-users" : {
+  create : false,
+  "bulk-create" : false
 }
 };
 
@@ -474,14 +478,15 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "chat-export|read": "View",
   "chat-export|create": "Allow",
 
-  // Manage Subuser
-  "sub-users|create": "Create",
+  // Manage Subusers
+  "sub-users|create": "Create Subuser",
   "sub-users|read": "View",
   "sub-users|update": "Update Profile",
   "sub-users|delete": "Delete",
   "sub-users|permission-update": "Access & Permissions",
   "sub-users|reset-password": "Reset Password",
   "sub-users|reset-username-passkey": "Set Username Passkey",
+  "sub-users|bulk-create": "Bulk Create Subuser",
 
   // Manage Account
   "user-account|reset-password": "Reset Password",
@@ -515,7 +520,7 @@ export const COMMON_PERMISSION_GROUP_LABELS: Record<string, string> = {
   "scheduled-messages": "Scheduled Messages",
   "disappearing-messages": "Disappearing Messages",
   "chat-export": "Export Chats",
-  "sub-users": "Manage Subuser Account",
+  "sub-users": "Manage Subusers",
   "user-account": "Manage Account",
 
   // BOT
