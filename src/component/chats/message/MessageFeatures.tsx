@@ -1,5 +1,5 @@
 import { Flex, Group, Text, Tooltip } from "@mantine/core";
-import type { MESSAGE } from "../../../store/chats/chats.store";
+import { useChatStore, type MESSAGE } from "../../../store/chats/chats.store";
 import { Fragment } from "react/jsx-runtime";
 import { MediaChat } from "../conversation/MediaChat";
 import MediaDownload from "../conversation/MediaDownload";
@@ -28,6 +28,7 @@ interface MESG_FEATURE {
 
 function MessageFeatures({ msg, onReplyClick }: MESG_FEATURE) {
   const { target_user, userDetails } = useAuthStore((state) => state);
+  const { updateMessagesStats, message_stats } = useChatStore((state) => state);
 
   const { chatId } = useParams<{ chatId: string }>();
 
@@ -56,6 +57,11 @@ function MessageFeatures({ msg, onReplyClick }: MESG_FEATURE) {
     if (isSeen) return;
     setIsSeen(true);
 
+    updateMessagesStats({
+      total: message_stats.total,
+      unread: message_stats.unread - 1,
+    });
+
     try {
       const payload = {
         type: chatId?.includes("group") ? "GROUP" : "DM",
@@ -70,6 +76,10 @@ function MessageFeatures({ msg, onReplyClick }: MESG_FEATURE) {
 
       if (res.status !== 200) {
         setIsSeen(false);
+        updateMessagesStats({
+          total: message_stats.total,
+          unread: message_stats.unread + 1,
+        });
         return;
       }
     } catch (error) {

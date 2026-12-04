@@ -1,4 +1,12 @@
-import { ActionIcon, Avatar, Flex, Menu, ScrollArea } from "@mantine/core";
+import {
+  ActionIcon,
+  Avatar,
+  Flex,
+  Menu,
+  RollingNumber,
+  ScrollArea,
+  Tooltip,
+} from "@mantine/core";
 import {
   IconChevronLeft,
   IconClockHour10,
@@ -48,9 +56,8 @@ function Navbar() {
   const { tagsWithCategories } = useTagStore((state) => state);
   const { translation } = useTranslation();
   const { userDetails, target_user } = useAuthStore((state) => state);
-  const { modifyCurrentChat, current_chat, insertCurrentChat } = useChatStore(
-    (state) => state,
-  );
+  const { modifyCurrentChat, current_chat, insertCurrentChat, message_stats } =
+    useChatStore((state) => state);
 
   const { chatId } = useParams<{ chatId: string }>();
   const navigate = useNavigate();
@@ -265,7 +272,13 @@ function Navbar() {
             )}
           </div>
         </Flex>
-        <div className="ms-auto">
+        <Tooltip label="Unread messages count" className="ms-auto">
+          <div className="cursor-default">
+            <RollingNumber value={message_stats.unread} />/
+            <RollingNumber value={message_stats.total} />
+          </div>
+        </Tooltip>
+        <div>
           <Menu width={200} position="bottom-end">
             <Menu.Target>
               <ActionIcon

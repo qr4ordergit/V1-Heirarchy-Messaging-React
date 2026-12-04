@@ -17,6 +17,7 @@ import { Notification } from "../../../utils/notification";
 import dayjs from "dayjs";
 import { useChatStore } from "../../../store/chats/chats.store";
 import { useTranslation } from "../../../store/language/language.store";
+import LiquidGlassTop from "../../common/LiquidGlassTop";
 
 function Conversation() {
   const { trigger } = useTriggerStore((state) => state);
@@ -98,7 +99,7 @@ function Conversation() {
       <div className="w-full rounded-lg">
         <div className="flex flex-col h-full relative">
           {/* blur effect on top */}
-          <div className="chattingSectionTopBlur"></div>
+          <LiquidGlassTop />
           <Navbar />
           {disappearingMode && (
             <div className="text-center text-gray-300 text-[12px]">

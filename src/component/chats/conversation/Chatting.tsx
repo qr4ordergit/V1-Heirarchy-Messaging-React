@@ -28,6 +28,24 @@ import MessageBubble from "../message/MessageBubble";
 
 dayjs.extend(utc);
 
+interface FETCH_CHAT_PARAMS {
+  other_user?: string;
+  group_id?: string;
+  target_user?: string;
+  limit: number;
+  page: number;
+}
+
+interface FETCH_CHATS_RES {
+  page: number;
+  has_next: boolean;
+  messages: MESSAGE[];
+  message_count: {
+    total: number;
+    read: number;
+  };
+}
+
 export default function Chatting() {
   const messages = useChatStore((state) => state.chats);
   const addChats = useChatStore((state) => state.addChats);
@@ -47,7 +65,7 @@ export default function Chatting() {
   const { targetUserDetails, target_user, userDetails } = useAuthStore(
     (state) => state,
   );
-  const { current_chat } = useChatStore((state) => state);
+  const { current_chat, updateMessagesStats } = useChatStore((state) => state);
   const user_id = target_user ? target_user : userDetails?.username;
 
   const [fetchLoader, FetchFn] = useTransition();
@@ -78,37 +96,83 @@ export default function Chatting() {
     return messageDate.format("DD MMMM YYYY");
   };
 
+  const commonThingsBeforeFetchChats = (
+    params: FETCH_CHAT_PARAMS,
+  ): FETCH_CHAT_PARAMS => {
+    if (trigger === TRIGGERS.refreshChat) {
+      params.page = 1;
+      setCurrentPage(1);
+      resetTrigger();
+    }
+
+    if (trigger === TRIGGERS.chatPasswordPayload) {
+      params = {
+        ...params,
+        ...triggerPayload,
+      };
+      setChatPassword({ ...triggerPayload });
+    }
+
+    if (Object.keys(chatPassword).length > 0) {
+      params = {
+        ...params,
+        ...chatPassword,
+      };
+    }
+
+    return params;
+  };
+
+  const commonThingsAfterFetchChats = (
+    res: FETCH_CHATS_RES,
+    page: number,
+  ): void => {
+    if (allowNewFetch && page > 1) {
+      appendChats({
+        messages: res?.messages,
+        direction: "up",
+      });
+    } else {
+      addChats(res?.messages);
+      if (fetchWithPagination) {
+        setFetchWithPagination(false);
+      }
+    }
+
+    setAllowNewFetch(res?.has_next);
+
+    if (res?.has_next) {
+      setCurrentPage(currentPage + 1);
+    } else {
+      setCurrentPage(1);
+    }
+
+    if (currentPage > 1) {
+      setFetchWithPagination(true);
+    } else {
+      setFetchWithPagination(false);
+    }
+
+    const stats = res?.message_count;
+
+    updateMessagesStats({
+      total: stats?.total,
+      unread: stats?.total - stats?.read,
+    });
+  };
+
   const fetchOneToOneChats = async () => {
     try {
       if (!chatId) return;
 
-      let params = {
+      let params: FETCH_CHAT_PARAMS = {
         other_user: nextPerson(chatId),
         target_user: target_user ? target_user : undefined,
         limit: 10,
         page: currentPage,
       };
 
-      if (trigger === TRIGGERS.refreshChat) {
-        params.page = 1;
-        setCurrentPage(1);
-        resetTrigger();
-      }
-
-      if (trigger === TRIGGERS.chatPasswordPayload) {
-        params = {
-          ...params,
-          ...triggerPayload,
-        };
-        setChatPassword({ ...triggerPayload });
-      }
-
-      if (Object.keys(chatPassword).length > 0) {
-        params = {
-          ...params,
-          ...chatPassword,
-        };
-      }
+      params = commonThingsBeforeFetchChats(params);
 
       const response = await api.get(ENDPOINTS.CHAT.GET, {
         params,
@@ -124,31 +188,7 @@ export default function Chatting() {
         return;
       }
 
-      if (allowNewFetch && params.page > 1) {
-        appendChats({
-          messages: response.data?.data?.messages,
-          direction: "up",
-        });
-      } else {
-        addChats(response.data?.data?.messages);
-        if (fetchWithPagination) {
-          setFetchWithPagination(false);
-        }
-      }
-
-      setAllowNewFetch(response?.data?.data?.has_next);
-
-      if (response?.data?.data?.has_next) {
-        setCurrentPage(currentPage + 1);
-      } else {
-        setCurrentPage(1);
-      }
-
-      if (currentPage > 1) {
-        setFetchWithPagination(true);
-      } else {
-        setFetchWithPagination(false);
-      }
+      commonThingsAfterFetchChats(response.data?.data, params.page);
     } catch (error) {
       Notification.error(getApiErrorMessage(error));
       navigate("/chats");
@@ -159,33 +199,14 @@ export default function Chatting() {
     try {
       if (!chatId) return;
 
-      let params = {
+      let params: FETCH_CHAT_PARAMS = {
         group_id: encodeURIComponent(chatId),
         target_user: target_user ? target_user : undefined,
         page: currentPage,
         limit: 10,
       };
 
-      if (trigger === TRIGGERS.refreshChat) {
-        params.page = 1;
-        setCurrentPage(1);
-        resetTrigger();
-      }
-
-      if (trigger === TRIGGERS.chatPasswordPayload) {
-        params = {
-          ...params,
-          ...triggerPayload,
-        };
-        setChatPassword({ ...triggerPayload });
-      }
-
-      if (Object.keys(chatPassword).length > 0) {
-        params = {
-          ...params,
-          ...chatPassword,
-        };
-      }
+      params = commonThingsBeforeFetchChats(params);
 
       const response = await api.get(ENDPOINTS.GROUP_CHAT.GET, {
         params,
@@ -201,28 +222,7 @@ export default function Chatting() {
         return;
       }
 
-      if (allowNewFetch) {
-        appendChats({
-          messages: response.data?.data?.messages,
-          direction: "up",
-        });
-      } else {
-        addChats(response.data?.data?.messages);
-      }
-
-      setAllowNewFetch(response?.data?.data?.has_next);
-
-      if (response?.data?.data?.has_next) {
-        setCurrentPage(currentPage + 1);
-      } else {
-        setCurrentPage(1);
-      }
-
-      if (currentPage > 1) {
-        setFetchWithPagination(true);
-      } else {
-        setFetchWithPagination(false);
-      }
+      commonThingsAfterFetchChats(response.data?.data, params.page);
     } catch (error) {
       Notification.error(getApiErrorMessage(error));
       navigate("/chats");
@@ -295,6 +295,8 @@ export default function Chatting() {
       return;
     }
 
+    cleanupBeforeInitialApiCall();
+
     if (
       current_chat?.is_locked &&
       current_chat.is_locked[user_id] &&
@@ -307,6 +309,13 @@ export default function Chatting() {
     }
     fetchChats();
     resetTrigger();
+  };
+
+  const cleanupBeforeInitialApiCall = () => {
+    updateMessagesStats({
+      total: 0,
+      unread: 0,
+    });
   };
 
   const triggerHandler = () => {

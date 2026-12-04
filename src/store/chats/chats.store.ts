@@ -69,10 +69,16 @@ interface APPEND_CHAT_PAYLOAD {
     direction?: string
 }
 
+export interface MESSAGE_STATS {
+    unread: number,
+    total: number
+}
+
 interface ChatsStore {
     chats: MESSAGE[];
     ogChats: MESSAGE[];
     current_chat: CURRENT_CHAT;
+    message_stats: MESSAGE_STATS;
     addChats: (messages: MESSAGE[]) => void;
     appendChats: (payload: APPEND_CHAT_PAYLOAD) => void;
     popChat: (message_id: string) => void;
@@ -86,12 +92,17 @@ interface ChatsStore {
     enableDecryptedMediaOfChat: (message_id: string, mediaIndex: number) => void
     insertCurrentChat: (payload: CURRENT_CHAT) => void,
     modifyCurrentChat: (payload: MODIFY_CURRENT_CHAT) => void
+    updateMessagesStats: (payload: MESSAGE_STATS) => void
 }
 
 export const useChatStore = create<ChatsStore>((set) => ({
     chats: [],
     ogChats: [],
     current_chat: {},
+    message_stats: {
+        unread: 0,
+        total: 0
+    },
 
     addChats: (messages) => {
         const alteredChats = [...messages].reverse();
@@ -211,6 +222,8 @@ export const useChatStore = create<ChatsStore>((set) => ({
                 [payload.key]: payload.value
             }
         }))
+    },
+    updateMessagesStats: (payload) => {
+        set({ message_stats: payload })
     }
-
 }));

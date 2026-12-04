@@ -51,17 +51,58 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 40%;
+  height: 30%;
   z-index: 2;
-  pointer-events: none; /* let clicks/scroll pass through */
+  pointer-events: none;
+  overflow: hidden;
 
-  background: rgba(0, 0, 0, 0.192);
-  -webkit-backdrop-filter: blur(50px); /* Safari */
-  backdrop-filter: blur(50px);
+  /* faint tint with a light sheen */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
 
-  /* fade the blur out toward the bottom */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  /* frosted fallback (Safari, Firefox) */
+  -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(12px) saturate(180%) brightness(1.05);
+
+  /* glass edge highlights */
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 12px 24px rgba(255, 255, 255, 0.06);
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 45%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+/* refraction (Chromium only) */
+.chattingSectionTopBlur.liquid {
+  backdrop-filter: url(#liquidGlass) blur(4px) saturate(180%) brightness(1.05);
+}
+
+/* glossy reflection */
+.chattingSectionTopBlur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      120% 60% at 20% 0%,
+      rgba(255, 255, 255, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      80% 50% at 85% 5%,
+      rgba(255, 255, 255, 0.12),
+      transparent 70%
+    );
 }
 
 .hide-scrollbar {
@@ -79,69 +120,69 @@ body {
   display: none;
 }
 
-.custom-modal{
+.custom-modal {
   color: white;
 }
 
-.custom-modal .mantine-Paper-root{
+.custom-modal .mantine-Paper-root {
   background-color: black;
-   border: 2px solid var(--app-surface-glass) !important;
+  border: 2px solid var(--app-surface-glass) !important;
   border-radius: 10px !important;
 }
-.custom-modal .mantine-Modal-header{
+.custom-modal .mantine-Modal-header {
   background-color: black;
 }
 
-.custom-modal .mantine-Modal-header .mantine-CloseButton-root{
+.custom-modal .mantine-Modal-header .mantine-CloseButton-root {
   color: white;
   background-color: black;
 }
 
-.custom-modal .mantine-MultiSelect-input{
+.custom-modal .mantine-MultiSelect-input {
   background-color: var(--app-surface-light);
   border: none;
 }
 
-.custom-modal .mantine-MultiSelect-inputField::placeholder{
+.custom-modal .mantine-MultiSelect-inputField::placeholder {
   color: white;
 }
 
-.custom-modal .mantine-MultiSelect-section .mantine-InputClearButton-root{
-background-color: transparent !important;
-color: white;
+.custom-modal .mantine-MultiSelect-section .mantine-InputClearButton-root {
+  background-color: transparent !important;
+  color: white;
 }
 
-.custom-modal .mantine-MultiSelect-section svg{
-background-color: transparent !important;
-color: white;
+.custom-modal .mantine-MultiSelect-section svg {
+  background-color: transparent !important;
+  color: white;
 }
 
-.custom-modal .mantine-Select-input{
+.custom-modal .mantine-Select-input {
   background-color: var(--app-surface-light);
   border: none;
   color: white !important;
 }
 
-.custom-modal .mantine-Select-input::placeholder{
+.custom-modal .mantine-Select-input::placeholder {
   color: white !important;
 }
 
-.custom-modal .mantine-Select-section svg{
+.custom-modal .mantine-Select-section svg {
   color: white;
 }
 
-.custom-modal .mantine-PinInput-input{
-   background-color: var(--app-surface-light);
+.custom-modal .mantine-PinInput-input {
+  background-color: var(--app-surface-light);
   border: none;
   color: white !important;
 }
 
-.custom-modal .mantine-Input-input{
-   background-color: var(--app-surface-light);
+.custom-modal .mantine-Input-input {
+  background-color: var(--app-surface-light);
   border: none;
   color: white !important;
 }
 
-.custom-modal .mantine-Input-input::placeholder{
+.custom-modal .mantine-Input-input::placeholder {
   color: white !important;
 }
