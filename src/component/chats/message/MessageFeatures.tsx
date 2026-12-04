@@ -1,4 +1,4 @@
-import { Flex, Group, Text } from "@mantine/core";
+import { Flex, Group, Text, Tooltip } from "@mantine/core";
 import type { MESSAGE } from "../../../store/chats/chats.store";
 import { Fragment } from "react/jsx-runtime";
 import { MediaChat } from "../conversation/MediaChat";
@@ -124,7 +124,19 @@ function MessageFeatures({ msg, onReplyClick }: MESG_FEATURE) {
             className={`${isSeen ? "cursor-default" : "cursor-pointer"}`}
             onClick={handleSeenMsg}
           >
-            <IconCheck size={16} color={isSeen ? "#0bd60b" : "white"} />
+            {isSeen ? (
+              <Tooltip label="Message read">
+                <div className="relative h-4 w-4 bg-white rounded-full text-white cursor-pointer">
+                  <div className=" font-bold absolute top-1/2 left-1/2 -translate-1/2">
+                    <IconCheck size={13} color="#0bd60b" />
+                  </div>
+                </div>
+              </Tooltip>
+            ) : (
+              <Tooltip label="Mark as read">
+                <IconCheck size={16} color="white" />
+              </Tooltip>
+            )}
           </div>
         )}
         {conditionalRenderer.showSeenByDropdown() && (

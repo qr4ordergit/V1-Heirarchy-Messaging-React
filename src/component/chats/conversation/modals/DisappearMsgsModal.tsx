@@ -1,4 +1,11 @@
-import { Button, Group, Modal, NumberInput, Text } from "@mantine/core";
+import {
+  Button,
+  Divider,
+  Group,
+  Modal,
+  NumberInput,
+  Text,
+} from "@mantine/core";
 import { useTriggerStore } from "../../../../store/trigger/trigger.store";
 import { useAuthStore } from "../../../../store/auth/auth.store";
 import { useParams } from "react-router";
@@ -257,6 +264,7 @@ function DisappearMsgsModal() {
       }
       radius={"lg"}
     >
+      <Divider mb={6} />
       <div className="flex gap-2">
         <NumberInput
           label="Days"

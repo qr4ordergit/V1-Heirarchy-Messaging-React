@@ -1,4 +1,12 @@
-import { Button, Fieldset, Group, Loader, Modal, Text } from "@mantine/core";
+import {
+  Button,
+  Divider,
+  Fieldset,
+  Group,
+  Loader,
+  Modal,
+  Text,
+} from "@mantine/core";
 import { TRIGGERS } from "../../../../utils/constant";
 import { useTriggerStore } from "../../../../store/trigger/trigger.store";
 import dayjs from "dayjs";
@@ -208,6 +216,7 @@ function ExportChatModal() {
         </Text>
       }
     >
+      <Divider mb={6} />
       <Fieldset
         legend={translation(
           "chat_history.modal-export-legend",

@@ -1,4 +1,12 @@
-import { Button, Modal, MultiSelect, Stack, Tabs, Text } from "@mantine/core";
+import {
+  Button,
+  Divider,
+  Modal,
+  MultiSelect,
+  Stack,
+  Tabs,
+  Text,
+} from "@mantine/core";
 import { TRIGGERS } from "../../../../utils/constant";
 import { useTriggerStore } from "../../../../store/trigger/trigger.store";
 import { DateTimePicker, TimePicker } from "@mantine/dates";
@@ -125,6 +133,7 @@ function MsgSchedulerTimeModal() {
         </Text>
       }
     >
+      <Divider mb={6} />
       <Stack>
         <Tabs value={activeTab} onChange={setActiveTab}>
           <Tabs.List>

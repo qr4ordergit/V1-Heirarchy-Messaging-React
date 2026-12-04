@@ -1075,10 +1075,6 @@
   color: #fff;
 }
 
-:global .account-modal .mantine-Divider-root {
-  border-color: var(--app-surface-light);
-}
-
 :global .account-dropdown {
   background: #000;
   border: 1px solid var(--app-surface-light);

@@ -4,6 +4,7 @@ import { OPENERS } from "../../../../utils/constant";
 import {
   Button,
   Checkbox,
+  Divider,
   FileButton,
   FileInput,
   Flex,
@@ -475,6 +476,7 @@ function GroupInfoModal() {
       }
       radius={"lg"}
     >
+      <Divider mb={6} />
       <ScrollArea h={"60vh"}>
         <TextInput
           label={translation("contact.labelGroupName", "Group Name")}

@@ -1,4 +1,4 @@
-import { Image, Modal, Text } from "@mantine/core";
+import { Divider, Image, Modal, Text } from "@mantine/core";
 import { useTriggerStore } from "../../../../store/trigger/trigger.store";
 import { TRIGGERS } from "../../../../utils/constant";
 import { useTranslation } from "../../../../store/language/language.store";
@@ -25,6 +25,7 @@ function Previewer() {
       size="100%"
       centered
     >
+      <Divider mb={6} />
       <div className="w-full h-100 flex items-center justify-center">
         {typeof triggerPayload?.src === "string" ? (
           triggerPayload?.type === "image" ? (

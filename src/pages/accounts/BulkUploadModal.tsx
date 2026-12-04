@@ -1,4 +1,4 @@
-import { Modal } from "@mantine/core";
+import { Divider, Modal } from "@mantine/core";
 import { IDLE_BULK_JOB, type BulkJobState } from "../../api/accountApi";
 import { useTranslation } from "../../store/language/language.store";
 import BulkUploadPanel from "./BulkUploadPanel";
@@ -28,6 +28,7 @@ export default function BulkUploadModal({
       radius="md"
       size="lg"
     >
+      <Divider mb="md" />
       <BulkUploadPanel
         job={job ?? IDLE_BULK_JOB}
         onUpload={onUpload}

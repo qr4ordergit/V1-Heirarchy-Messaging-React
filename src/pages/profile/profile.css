@@ -288,3 +288,34 @@
   background: #1a1a1a;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+/* 2FA switch - OFF state */
+.twofa-switch-track {
+  background-color: #292929 !important;
+  border: 1px solid #666 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 2FA switch - ON state */
+.twofa-switch-track[data-checked] {
+  background-color: #20c997 !important;
+  border-color: #20c997 !important;
+}
+
+/* Switch thumb */
+.twofa-switch-thumb {
+  background-color: #d6d8ea !important;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+/* Thumb when ON */
+.twofa-switch-track[data-checked] .twofa-switch-thumb {
+  background-color: #ffffff !important;
+}
+
+/* Hover effect */
+.twofa-switch-track:hover {
+  border-color: #20c997 !important;
+}
